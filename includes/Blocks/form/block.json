@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "testimonios-wp/form",
+  "version": "1.0.0",
+  "title": "TestimoniosWP — Formulario",
+  "category": "testimonios-wp",
+  "icon": "feedback",
+  "description": "Inserta un formulario de envío de testimonios (inline o popup con grabador de video WebRTC).",
+  "keywords": ["formulario", "testimonio", "video", "webrtc"],
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "formId": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "editorScript": "twp-blocks-editor",
+  "style": "twp-form",
+  "editorStyle": "twp-form"
+}

@@ -1,0 +1,84 @@
+<?php
+/**
+ * Plugin Name:       TestimoniosWP
+ * Plugin URI:        https://github.com/AbelDM/TestimoniosWP
+ * Description:       Sistema profesional de testimonios, reseñas, video-testimonios WebRTC, layouts avanzados sin jQuery, Schema JSON-LD, formularios ilimitados con QR/Webhooks e Inteligencia Artificial.
+ * Version:           1.0.0
+ * Requires at least: 6.5
+ * Requires PHP:      8.1
+ * Author:            Abel Daza
+ * Author URI:        https://wa.me/51994447715
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       testimonios-wp
+ * Domain Path:       /languages
+ *
+ * @package TestimoniosWP
+ */
+
+declare(strict_types=1);
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Constantes globales del plugin TestimoniosWP.
+ */
+define( 'TWP_VERSION', '1.0.0' );
+define( 'TWP_PLUGIN_FILE', __FILE__ );
+define( 'TWP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+define( 'TWP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'TWP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'TWP_SUPPORT_WHATSAPP', '+51 994447715' );
+define( 'TWP_SUPPORT_WHATSAPP_URL', 'https://wa.me/51994447715' );
+
+/**
+ * Verificación temprana de versión mínima de PHP.
+ */
+if ( version_compare( PHP_VERSION, '8.1.0', '<' ) ) {
+	add_action(
+		'admin_notices',
+		static function (): void {
+			$message = sprintf(
+				/* translators: %s: Required PHP version. */
+				esc_html__( 'TestimoniosWP requiere PHP %s o superior. Por favor actualiza tu versión de PHP para activar el plugin.', 'testimonios-wp' ),
+				'8.1'
+			);
+			printf( '<div class="notice notice-error"><p>%s</p></div>', $message );
+		}
+	);
+	return;
+}
+
+/**
+ * Autoloader PSR-4 para el namespace TestimoniosWP\.
+ */
+require_once TWP_PLUGIN_DIR . 'includes/Core/Autoloader.php';
+\TestimoniosWP\Core\Autoloader::register();
+
+/**
+ * Hooks de activación y desactivación.
+ */
+register_activation_hook( __FILE__, array( \TestimoniosWP\Core\Activator::class, 'activate' ) );
+register_deactivation_hook( __FILE__, array( \TestimoniosWP\Core\Deactivator::class, 'deactivate' ) );
+
+/**
+ * Función auxiliar para obtener la instancia principal del plugin.
+ *
+ * @return \TestimoniosWP\Core\Plugin
+ */
+function twp_plugin(): \TestimoniosWP\Core\Plugin {
+	return \TestimoniosWP\Core\Plugin::instance();
+}
+
+/**
+ * Inicializar TestimoniosWP una vez cargados todos los plugins.
+ */
+add_action(
+	'plugins_loaded',
+	static function (): void {
+		twp_plugin()->boot();
+	},
+	10
+);

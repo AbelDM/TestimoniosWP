@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "testimonios-wp/badge",
+  "version": "1.0.0",
+  "title": "TestimoniosWP — Trust Badge",
+  "category": "testimonios-wp",
+  "icon": "star-filled",
+  "description": "Muestra automáticamente el promedio de estrellas y total de reseñas verificadas.",
+  "keywords": ["badge", "estrellas", "confianza", "rating"],
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Excelente calificación"
+    },
+    "style": {
+      "type": "string",
+      "default": "inline"
+    },
+    "position": {
+      "type": "string",
+      "default": "bottom-right"
+    },
+    "group": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "twp-blocks-editor",
+  "style": "twp-frontend",
+  "editorStyle": "twp-frontend"
+}

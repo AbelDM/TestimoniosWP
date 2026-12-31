@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "testimonios-wp/view",
+  "version": "1.0.0",
+  "title": "TestimoniosWP — Vista",
+  "category": "testimonios-wp",
+  "icon": "format-quote",
+  "description": "Muestra una vista guardada de TestimoniosWP o configura un layout directamente.",
+  "keywords": ["testimonios", "reseñas", "reviews", "slider", "grid"],
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "viewId": {
+      "type": "number",
+      "default": 0
+    },
+    "layout": {
+      "type": "string",
+      "default": ""
+    },
+    "theme": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "twp-blocks-editor",
+  "style": "twp-frontend",
+  "editorStyle": "twp-frontend"
+}

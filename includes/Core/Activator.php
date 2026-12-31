@@ -25,10 +25,11 @@ final class Activator {
 	/**
 	 * Ejecuta la activación del plugin.
 	 *
-	 * @param bool $network_wide Si se activa a nivel de red en Multisite.
+	 * @param mixed $network_wide Si se activa a nivel de red en Multisite.
 	 */
-	public static function activate( bool $network_wide = false ): void {
-		if ( is_multisite() && $network_wide ) {
+	public static function activate( mixed $network_wide = false ): void {
+		$is_network = (bool) $network_wide;
+		if ( is_multisite() && $is_network ) {
 			$site_ids = get_sites( array( 'fields' => 'ids' ) );
 			foreach ( $site_ids as $site_id ) {
 				switch_to_blog( (int) $site_id );

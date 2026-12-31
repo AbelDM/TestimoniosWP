@@ -267,8 +267,8 @@ final class PostTypes {
 	 * @param WP_Post               $post    Objeto post.
 	 * @return array<string, string>
 	 */
-	public function add_duplicate_row_action( array $actions, WP_Post $post ): array {
-		if ( self::CPT_TESTIMONIAL !== $post->post_type || ! current_user_can( 'edit_posts' ) ) {
+	public function add_duplicate_row_action( mixed $actions, mixed $post ): mixed {
+		if ( ! is_array( $actions ) || ! $post instanceof WP_Post || self::CPT_TESTIMONIAL !== $post->post_type || ! current_user_can( 'edit_posts' ) ) {
 			return $actions;
 		}
 

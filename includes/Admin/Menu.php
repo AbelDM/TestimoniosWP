@@ -171,10 +171,10 @@ final class Menu {
 	/**
 	 * Mantiene resaltado el menú padre TestimoniosWP cuando se editan CPT o taxonomías.
 	 *
-	 * @param string $parent_file Archivo padre actual.
-	 * @return string
+	 * @param mixed $parent_file Archivo padre actual.
+	 * @return mixed
 	 */
-	public function highlight_parent_menu( string $parent_file ): string {
+	public function highlight_parent_menu( mixed $parent_file ): mixed {
 		$screen = get_current_screen();
 		if ( null === $screen ) {
 			return $parent_file;
@@ -193,10 +193,10 @@ final class Menu {
 	/**
 	 * Mantiene resaltado el submenú activo al editar taxonomía twp_group.
 	 *
-	 * @param string|null $submenu_file Submenú actual.
-	 * @return string|null
+	 * @param mixed $submenu_file Submenú actual.
+	 * @return mixed
 	 */
-	public function highlight_submenu( ?string $submenu_file ): ?string {
+	public function highlight_submenu( mixed $submenu_file ): mixed {
 		$screen = get_current_screen();
 		if ( null !== $screen && PostTypes::TAX_GROUP === $screen->taxonomy ) {
 			return 'edit-tags.php?taxonomy=' . PostTypes::TAX_GROUP . '&post_type=' . PostTypes::CPT_TESTIMONIAL;

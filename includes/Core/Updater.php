@@ -201,17 +201,17 @@ final class Updater {
 	/**
 	 * Proporciona los datos del modal "Ver detalles de la versión" (plugins_api).
 	 *
-	 * @param false|object|array<string, mixed> $result Resultado actual.
-	 * @param string                            $action Acción solicitada.
-	 * @param object                            $args   Argumentos de la solicitud.
-	 * @return false|object|array<string, mixed>
+	 * @param mixed $result Resultado actual.
+	 * @param mixed $action Acción solicitada.
+	 * @param mixed $args   Argumentos de la solicitud.
+	 * @return mixed
 	 */
-	public function plugin_info_modal( false|object|array $result, string $action, object $args ): false|object|array {
-		if ( 'plugin_information' !== $action ) {
+	public function plugin_info_modal( mixed $result, mixed $action, mixed $args ): mixed {
+		if ( 'plugin_information' !== (string) $action ) {
 			return $result;
 		}
 
-		if ( empty( $args->slug ) || self::SLUG !== (string) $args->slug ) {
+		if ( ! is_object( $args ) || empty( $args->slug ) || self::SLUG !== (string) $args->slug ) {
 			return $result;
 		}
 
@@ -241,11 +241,11 @@ final class Updater {
 	/**
 	 * Limpia la caché de actualizaciones tras completar una actualización del plugin.
 	 *
-	 * @param \WP_Upgrader         $upgrader Instancia del actualizador.
-	 * @param array<string, mixed> $options  Detalles de la actualización.
+	 * @param mixed $upgrader Instancia del actualizador.
+	 * @param mixed $options  Detalles de la actualización.
 	 */
-	public function purge_cache_after_upgrade( \WP_Upgrader $upgrader, array $options ): void {
-		if ( 'update' === ( $options['action'] ?? '' ) && 'plugin' === ( $options['type'] ?? '' ) ) {
+	public function purge_cache_after_upgrade( mixed $upgrader, mixed $options = array() ): void {
+		if ( is_array( $options ) && 'update' === ( $options['action'] ?? '' ) && 'plugin' === ( $options['type'] ?? '' ) ) {
 			delete_transient( self::CACHE_KEY );
 		}
 	}

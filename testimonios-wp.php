@@ -25,13 +25,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Constantes globales del plugin TestimoniosWP.
  */
-define( 'TWP_VERSION', '1.0.0' );
-define( 'TWP_PLUGIN_FILE', __FILE__ );
-define( 'TWP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
-define( 'TWP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'TWP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'TWP_SUPPORT_WHATSAPP', '+51 994447715' );
-define( 'TWP_SUPPORT_WHATSAPP_URL', 'https://wa.me/51994447715' );
+if ( ! defined( 'TWP_VERSION' ) ) {
+	define( 'TWP_VERSION', '1.0.0' );
+}
+if ( ! defined( 'TWP_PLUGIN_FILE' ) ) {
+	define( 'TWP_PLUGIN_FILE', __FILE__ );
+}
+if ( ! defined( 'TWP_PLUGIN_BASENAME' ) ) {
+	define( 'TWP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+}
+if ( ! defined( 'TWP_PLUGIN_DIR' ) ) {
+	define( 'TWP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+}
+if ( ! defined( 'TWP_PLUGIN_URL' ) ) {
+	define( 'TWP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+}
+if ( ! defined( 'TWP_SUPPORT_WHATSAPP' ) ) {
+	define( 'TWP_SUPPORT_WHATSAPP', '+51 994447715' );
+}
+if ( ! defined( 'TWP_SUPPORT_WHATSAPP_URL' ) ) {
+	define( 'TWP_SUPPORT_WHATSAPP_URL', 'https://wa.me/51994447715' );
+}
 
 /**
  * Verificación temprana de versión mínima de PHP.

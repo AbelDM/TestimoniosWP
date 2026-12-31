@@ -41,7 +41,10 @@ final class BlockRegistrar {
 	 * @param mixed                            $context    Contexto del editor.
 	 * @return array<int, array<string, mixed>>
 	 */
-	public function register_block_category( array $categories, mixed $context ): array {
+	public function register_block_category( mixed $categories, mixed $context ): array {
+		if ( ! is_array( $categories ) ) {
+			$categories = array();
+		}
 		array_unshift(
 			$categories,
 			array(

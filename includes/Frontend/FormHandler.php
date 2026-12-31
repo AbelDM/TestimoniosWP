@@ -221,8 +221,8 @@ final class FormHandler {
 	 * @param string  $old_status Estado anterior.
 	 * @param WP_Post $post       Post modificado.
 	 */
-	public function on_testimonial_published( string $new_status, string $old_status, WP_Post $post ): void {
-		if ( PostTypes::CPT_TESTIMONIAL !== $post->post_type || 'publish' !== $new_status || 'publish' === $old_status ) {
+	public function on_testimonial_published( mixed $new_status, mixed $old_status, mixed $post ): void {
+		if ( ! $post instanceof WP_Post || PostTypes::CPT_TESTIMONIAL !== $post->post_type || 'publish' !== (string) $new_status || 'publish' === (string) $old_status ) {
 			return;
 		}
 

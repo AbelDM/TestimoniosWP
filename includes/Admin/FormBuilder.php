@@ -547,8 +547,8 @@ final class FormBuilder {
 	 * @param WP_Post               $post    Post actual.
 	 * @return array<string, string>
 	 */
-	public function add_duplicate_action( array $actions, WP_Post $post ): array {
-		if ( self::CPT_FORM !== $post->post_type || ! current_user_can( 'edit_posts' ) ) {
+	public function add_duplicate_action( mixed $actions, mixed $post ): mixed {
+		if ( ! is_array( $actions ) || ! $post instanceof WP_Post || self::CPT_FORM !== $post->post_type || ! current_user_can( 'edit_posts' ) ) {
 			return $actions;
 		}
 

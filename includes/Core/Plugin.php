@@ -109,10 +109,11 @@ final class Plugin {
 	/**
 	 * Carga CSS y JS (Vanilla ES6+) únicamente en pantallas pertenecientes a TestimoniosWP.
 	 *
-	 * @param string $hook_suffix Sufijo de la pantalla actual de WordPress.
+	 * @param mixed $hook_suffix Sufijo de la pantalla actual de WordPress.
 	 */
-	public function enqueue_admin_assets( string $hook_suffix ): void {
-		$screen = get_current_screen();
+	public function enqueue_admin_assets( mixed $hook_suffix = '' ): void {
+		$hook_suffix = (string) $hook_suffix;
+		$screen      = get_current_screen();
 		if ( null === $screen ) {
 			return;
 		}

@@ -370,3 +370,72 @@
 	margin: 0;
 	color: #475569;
 }
+
+/* ==========================================================================
+   Responsividad de Formularios, Popup y Grabador WebRTC (Tablet y Móvil)
+   ========================================================================== */
+@media (max-width: 1024px) {
+	.twp-form-modal__dialog {
+		width: min(600px, 100%);
+	}
+}
+
+@media (max-width: 640px) {
+	.twp-submit-form {
+		padding: 18px 16px;
+		gap: 14px;
+		border-radius: 14px;
+	}
+
+	.twp-fgroup input[type="text"],
+	.twp-fgroup input[type="email"],
+	.twp-fgroup input[type="url"],
+	.twp-fgroup input[type="tel"],
+	.twp-fgroup select,
+	.twp-fgroup textarea {
+		font-size: 16px; /* Previene zoom automático en iOS */
+		padding: 10px 12px;
+	}
+
+	.twp-form-inline-wrap .twp-submit-form .twp-submit-btn,
+	.twp-form-popup-wrap .twp-submit-form .twp-submit-btn,
+	.twp-form-popup-wrap .twp-form-trigger {
+		width: 100%;
+		text-align: center;
+	}
+
+	.twp-webrtc {
+		padding: 12px;
+	}
+
+	.twp-webrtc__actions {
+		flex-direction: column;
+	}
+
+	.twp-webrtc__actions button {
+		width: 100%;
+	}
+
+	.twp-form-modal {
+		padding: 10px;
+		align-items: flex-end;
+	}
+
+	.twp-form-modal__dialog {
+		width: 100%;
+		max-height: 94dvh;
+	}
+
+	.twp-form-modal__body {
+		max-height: calc(94dvh - 42px);
+		border-radius: 14px;
+	}
+
+	.twp-magic-body {
+		padding: 16px 12px 36px;
+	}
+
+	.twp-magic-header h1 {
+		font-size: 1.25rem;
+	}
+}

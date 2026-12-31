@@ -395,3 +395,46 @@
 	border: 1px solid var(--twp-border);
 	border-radius: 8px;
 }
+
+/* Responsividad del panel Admin en Tablet y Móvil */
+@media (max-width: 1024px) {
+	.twp-form-field-row {
+		grid-template-columns: 28px 1fr 1fr;
+		gap: 8px;
+	}
+
+	.twp-form-field-row input[type="text"] {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 782px) {
+	.twp-header {
+		padding: 16px;
+	}
+
+	.twp-header__actions {
+		width: 100%;
+	}
+
+	.twp-header__actions .button {
+		flex: 1 1 auto;
+		text-align: center;
+	}
+
+	.twp-card {
+		padding: 16px;
+	}
+
+	.twp-meta-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.twp-repeater__row {
+		grid-template-columns: 1fr;
+	}
+
+	.twp-media-row {
+		flex-direction: column;
+	}
+}

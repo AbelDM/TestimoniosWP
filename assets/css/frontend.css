@@ -1015,3 +1015,165 @@
 		transition: none !important;
 	}
 }
+
+/* ==========================================================================
+   Responsividad Completa: Tablet (<= 1024px) y Móvil (<= 640px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+	.twp-root {
+		--twp-cols: var(--twp-cols-tablet, 2);
+	}
+
+	.twp-layout-zigzag .twp-card {
+		max-width: 92%;
+	}
+
+	.twp-layout-spotlight .twp-card--featured {
+		padding: 24px;
+	}
+
+	.twp-toolbar {
+		gap: 10px;
+	}
+}
+
+@media (max-width: 640px) {
+	.twp-root {
+		--twp-cols: var(--twp-cols-mobile, 1);
+		--twp-gap: 14px;
+	}
+
+	/* Toolbar móvil: filtros y buscador a ancho completo */
+	.twp-toolbar {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 10px;
+		margin-bottom: 16px;
+	}
+
+	.twp-filter-pills {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		padding-bottom: 4px;
+		scrollbar-width: thin;
+	}
+
+	.twp-root .twp-pill-btn {
+		flex: 0 0 auto;
+		white-space: nowrap;
+		min-height: 38px;
+	}
+
+	.twp-search-box {
+		flex: 1 1 100%;
+		max-width: 100%;
+		width: 100%;
+	}
+
+	.twp-search-input {
+		font-size: 16px; /* Evita auto-zoom en iOS Safari */
+		padding: 10px 14px;
+	}
+
+	/* Tarjetas y layouts en móvil */
+	.twp-card {
+		padding: 18px 16px;
+		gap: 14px;
+	}
+
+	.twp-layout-bento .twp-card--featured,
+	.twp-layout-spotlight .twp-card--featured {
+		grid-column: span 1 !important;
+		grid-row: span 1 !important;
+		padding: 18px 16px;
+		font-size: 1em;
+	}
+
+	.twp-layout-zigzag .twp-card {
+		max-width: 100%;
+		margin-left: 0 !important;
+	}
+
+	.twp-layout-polaroid .twp-items {
+		padding: 6px 0;
+	}
+
+	.twp-layout-polaroid .twp-card,
+	.twp-layout-polaroid .twp-card:nth-child(even) {
+		transform: none;
+		padding: 16px 16px 22px;
+	}
+
+	.twp-layout-marquee .twp-card {
+		width: 280px;
+		flex: 0 0 280px;
+	}
+
+	/* Footer de tarjeta y avatar grande en pantallas estrechas */
+	.twp-card__footer {
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.twp-root .twp-avatar {
+		width: min(var(--twp-avatar-size, 96px), 76px);
+		height: min(var(--twp-avatar-size, 96px), 76px);
+		flex: 0 0 min(var(--twp-avatar-size, 96px), 76px);
+	}
+
+	/* Slider / Carousel controles táctiles */
+	.twp-nav {
+		width: 34px;
+		height: 34px;
+		font-size: 19px;
+	}
+
+	.twp-nav--prev { left: 4px; }
+	.twp-nav--next { right: 4px; }
+
+	.twp-thumb {
+		width: 40px;
+		height: 40px;
+	}
+
+	/* Botón Cargar más / Paginación */
+	.twp-root .twp-load-more-btn {
+		width: 100%;
+		text-align: center;
+	}
+
+	/* Popup de Testimonio en móvil */
+	.twp-modal-backdrop {
+		padding: 12px;
+	}
+
+	.twp-modal-wrap {
+		max-height: 94dvh;
+	}
+
+	.twp-modal-dialog {
+		padding: 20px 16px;
+		max-height: calc(94dvh - 40px);
+		border-radius: 14px;
+	}
+
+	/* Trust Badge flotante en móvil */
+	.twp-trust-badge--floating {
+		left: 12px !important;
+		right: 12px !important;
+		bottom: 12px !important;
+		width: auto;
+	}
+}
+
+@media (max-width: 400px) {
+	.twp-card__footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.twp-align-center .twp-card__footer {
+		align-items: center;
+	}
+}

@@ -519,6 +519,19 @@
 			buildDots();
 			goTo(this.state.slideIndex);
 
+			// Recalcular posición y puntos al rotar o redimensionar móvil/tablet.
+			if (!this.root.dataset.resizeBound) {
+				this.root.dataset.resizeBound = '1';
+				let resizeTimer = null;
+				window.addEventListener('resize', () => {
+					clearTimeout(resizeTimer);
+					resizeTimer = setTimeout(() => {
+						buildDots();
+						goTo(this.state.slideIndex);
+					}, 150);
+				});
+			}
+
 			// Autoplay con pausa al pasar el cursor.
 			clearInterval(this.autoplayTimer);
 			if (this.config.autoplay) {

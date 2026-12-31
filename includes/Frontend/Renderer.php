@@ -225,8 +225,12 @@ final class Renderer {
 		$read_mode    = (string) ( $config['read_more_mode'] ?? 'expand' );
 		$read_label   = (string) ( $config['read_more_label'] ?? __( 'Leer más', 'testimonios-wp' ) );
 
-		$country_label = ( '' !== $country_code && isset( $countries[ $country_code ] ) ) ? $countries[ $country_code ] : '';
-		$loc_parts     = array_filter( array( $location, $country_label ) );
+		$country_label  = ( '' !== $country_code && isset( $countries[ $country_code ] ) ) ? $countries[ $country_code ] : '';
+		$loc_parts      = array_filter( array( $location, $country_label ) );
+		$location_text  = implode( ', ', $loc_parts );
+		$thumb_id       = get_post_thumbnail_id( $post->ID );
+		$default_avatar = (string) ( $global_settings['default_avatar_url'] ?? '' );
+		$avatar_url     = $thumb_id ? (string) wp_get_attachment_image_url( $thumb_id, 'medium' ) : $default_avatar;
 
 		// Grupos para Isotope client-side.
 		$terms      = get_the_terms( $post->ID, PostTypes::TAX_GROUP );
@@ -278,6 +282,9 @@ final class Renderer {
 								data-author="<?php echo esc_attr( $author_name ); ?>"
 								data-role="<?php echo esc_attr( $author_role ); ?>"
 								data-company="<?php echo esc_attr( $author_company ); ?>"
+								data-location="<?php echo esc_attr( $location_text ); ?>"
+								data-avatar="<?php echo esc_url( $avatar_url ); ?>"
+								data-avatar-shape="<?php echo esc_attr( $avatar_shape ); ?>"
 								data-title="<?php echo esc_attr( $post->post_title ); ?>">
 								<?php echo esc_html( $read_label ); ?>
 							</button>

@@ -667,29 +667,44 @@
 	gap: 6px;
 }
 
-.twp-author__name {
-	font-size: 0.96rem;
+.twp-root .twp-author__name {
+	font-size: 1.12rem !important;
+	font-weight: 700 !important;
+	line-height: 1.3 !important;
 }
 
 .twp-verified {
 	display: inline-flex;
 	align-items: center;
 	gap: 3px;
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 600;
 	color: #059669;
 	background: rgba(16, 185, 129, 0.12);
-	padding: 2px 7px;
+	padding: 2px 8px;
 	border-radius: 999px;
 }
 
-.twp-author__meta,
-.twp-author__sub {
-	font-size: 0.82rem;
+.twp-root .twp-author__meta {
+	font-size: 0.98rem !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
 	color: var(--twp-muted);
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
+	margin-top: 2px;
+}
+
+.twp-root .twp-author__sub,
+.twp-root .twp-author__location {
+	font-size: 0.94rem !important;
+	line-height: 1.4 !important;
+	color: var(--twp-muted);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 2px;
 }
 
 .twp-author__meta a {
@@ -833,23 +848,36 @@
 /* ==========================================================================
    Modal (Popup Leer Más & Video Lightbox)
    ========================================================================== */
+.twp-modal-backdrop,
+.twp-modal-backdrop *,
+.twp-modal-backdrop *::before,
+.twp-modal-backdrop *::after {
+	box-sizing: border-box !important;
+}
+
 .twp-modal-backdrop {
-	position: fixed;
-	inset: 0;
+	position: fixed !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
 	background: rgba(15, 23, 42, 0.72);
 	backdrop-filter: blur(4px);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 20px;
-	z-index: 999999;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 16px !important;
+	z-index: 999999 !important;
+	overflow-y: auto !important;
 }
 
 .twp-modal-wrap {
-	width: min(760px, 100%);
-	max-height: 92vh;
-	display: flex;
-	flex-direction: column;
+	width: 100% !important;
+	max-width: min(760px, calc(100vw - 24px)) !important;
+	max-height: 92dvh;
+	margin: auto !important;
+	display: flex !important;
+	flex-direction: column !important;
 	gap: 8px;
 }
 
@@ -863,12 +891,16 @@
 	background: #fff;
 	color: var(--twp-popup-text-color, #1e293b);
 	border-radius: 16px;
-	width: 100%;
-	max-height: calc(92vh - 40px);
-	overflow: auto;
+	width: 100% !important;
+	max-width: 100% !important;
+	max-height: calc(92dvh - 40px);
+	overflow-y: auto;
+	overflow-x: hidden;
 	padding: 26px 28px;
 	position: relative;
 	box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
 .twp-modal-dialog--video {
@@ -927,21 +959,61 @@
 }
 
 .twp-modal-backdrop .twp-modal-footer {
-	margin-top: 16px;
-	padding-top: 12px;
+	margin-top: 18px;
+	padding-top: 16px;
 	border-top: 1px solid rgba(15, 23, 42, 0.1);
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.twp-modal-backdrop .twp-modal-avatar {
+	width: 72px;
+	height: 72px;
+	flex: 0 0 72px;
+	overflow: hidden;
+	background: rgba(37, 99, 235, 0.12);
+	color: var(--twp-primary, #2563eb);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 24px;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.twp-modal-backdrop .twp-modal-avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.twp-modal-backdrop .twp-modal-author-info {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
 }
 
 .twp-modal-backdrop .twp-modal-author {
-	font-weight: 700;
-	font-size: 1rem;
-	color: var(--twp-popup-title-color, #0f172a);
+	font-weight: 700 !important;
+	font-size: 1.22rem !important;
+	line-height: 1.3 !important;
+	color: var(--twp-popup-title-color, #0f172a) !important;
 }
 
 .twp-modal-backdrop .twp-modal-org {
-	font-size: 0.9rem;
-	color: #64748b;
-	margin-top: 2px;
+	font-size: 1.04rem !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
+	color: #475569 !important;
+}
+
+.twp-modal-backdrop .twp-modal-location {
+	font-size: 0.98rem !important;
+	line-height: 1.4 !important;
+	color: #64748b !important;
 }
 
 /* ==========================================================================
@@ -1052,17 +1124,18 @@
 	}
 
 	.twp-filter-pills {
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-		padding-bottom: 4px;
-		scrollbar-width: thin;
+		display: flex !important;
+		flex-wrap: wrap !important;
+		overflow-x: visible !important;
+		gap: 8px !important;
+		width: 100%;
 	}
 
 	.twp-root .twp-pill-btn {
-		flex: 0 0 auto;
-		white-space: nowrap;
+		flex: 0 1 auto !important;
+		white-space: normal !important;
 		min-height: 38px;
+		line-height: 1.25;
 	}
 
 	.twp-search-box {
@@ -1143,19 +1216,39 @@
 		text-align: center;
 	}
 
-	/* Popup de Testimonio en móvil */
+	/* Popup de Testimonio en móvil (centrado y ajustado sin desfase) */
 	.twp-modal-backdrop {
-		padding: 12px;
+		padding: 12px !important;
 	}
 
 	.twp-modal-wrap {
-		max-height: 94dvh;
+		width: 100% !important;
+		max-width: calc(100vw - 24px) !important;
+		max-height: 92dvh !important;
 	}
 
 	.twp-modal-dialog {
-		padding: 20px 16px;
-		max-height: calc(94dvh - 40px);
+		padding: 20px 16px !important;
+		max-height: calc(92dvh - 40px) !important;
 		border-radius: 14px;
+	}
+
+	.twp-modal-backdrop .twp-modal-avatar {
+		width: 64px;
+		height: 64px;
+		flex: 0 0 64px;
+	}
+
+	.twp-modal-backdrop .twp-modal-author {
+		font-size: 1.15rem !important;
+	}
+
+	.twp-modal-backdrop .twp-modal-org {
+		font-size: 1rem !important;
+	}
+
+	.twp-modal-backdrop .twp-modal-location {
+		font-size: 0.95rem !important;
 	}
 
 	/* Trust Badge flotante en móvil */

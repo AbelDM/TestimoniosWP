@@ -192,6 +192,9 @@
 						const author = readBtn.getAttribute('data-author') || '';
 						const role = readBtn.getAttribute('data-role') || '';
 						const company = readBtn.getAttribute('data-company') || '';
+						const locationText = readBtn.getAttribute('data-location') || '';
+						const avatarUrl = readBtn.getAttribute('data-avatar') || '';
+						const avatarShape = readBtn.getAttribute('data-avatar-shape') || 'circle';
 
 						if (title) {
 							const h = document.createElement('h3');
@@ -204,22 +207,48 @@
 						body.innerHTML = full.innerHTML;
 						box.appendChild(body);
 
-						if (author || company || role) {
+						if (author || company || role || locationText || avatarUrl) {
 							const meta = document.createElement('div');
 							meta.className = 'twp-modal-footer';
+
+							const avatarWrap = document.createElement('div');
+							avatarWrap.className = 'twp-modal-avatar twp-avatar--' + avatarShape;
+							if (avatarUrl) {
+								const img = document.createElement('img');
+								img.src = avatarUrl;
+								img.alt = author || '';
+								img.loading = 'lazy';
+								avatarWrap.appendChild(img);
+							} else {
+								const span = document.createElement('span');
+								span.textContent = author ? author.trim().charAt(0).toUpperCase() : '★';
+								avatarWrap.appendChild(span);
+							}
+							meta.appendChild(avatarWrap);
+
+							const info = document.createElement('div');
+							info.className = 'twp-modal-author-info';
+
 							if (author) {
 								const p = document.createElement('div');
 								p.className = 'twp-modal-author';
 								p.textContent = author;
-								meta.appendChild(p);
+								info.appendChild(p);
 							}
 							const orgParts = [role, company].filter(Boolean);
 							if (orgParts.length > 0) {
 								const org = document.createElement('div');
 								org.className = 'twp-modal-org';
 								org.textContent = orgParts.join(' · ');
-								meta.appendChild(org);
+								info.appendChild(org);
 							}
+							if (locationText) {
+								const loc = document.createElement('div');
+								loc.className = 'twp-modal-location';
+								loc.textContent = locationText;
+								info.appendChild(loc);
+							}
+							meta.appendChild(info);
 							box.appendChild(meta);
 						}
 						openModal(box, false, this.root);

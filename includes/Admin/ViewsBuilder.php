@@ -202,6 +202,13 @@ final class ViewsBuilder {
 			'text_color'         => '#1e293b',
 			'text_size'          => 15,
 			'text_weight'        => '400',
+			// Popup del testimonio (título y contenido).
+			'popup_title_color'  => '#0f172a',
+			'popup_title_size'   => 22,
+			'popup_title_weight' => '700',
+			'popup_text_color'   => '#1e293b',
+			'popup_text_size'    => 16,
+			'popup_text_weight'  => '400',
 			// Botones de la vista.
 			'btn_bg'             => '#2563eb',
 			'btn_bg_hover'       => '#1d4ed8',
@@ -424,6 +431,38 @@ final class ViewsBuilder {
 					<select id="twp_v_text_weight" name="twp_cfg[text_weight]">
 						<?php foreach ( array( '300' => 'Light (300)', '400' => 'Normal (400)', '500' => 'Medium (500)', '600' => 'SemiBold (600)', '700' => 'Bold (700)' ) as $w => $wl ) : ?>
 							<option value="<?php echo esc_attr( $w ); ?>" <?php selected( (string) $cfg['text_weight'], $w ); ?>><?php echo esc_html( $wl ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_ptitle_color"><?php esc_html_e( 'Popup Título: Color', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_v_ptitle_color" name="twp_cfg[popup_title_color]" value="<?php echo esc_attr( (string) $cfg['popup_title_color'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_ptitle_size"><?php esc_html_e( 'Popup Título: Tamaño (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_v_ptitle_size" min="14" max="48" name="twp_cfg[popup_title_size]" value="<?php echo esc_attr( (string) $cfg['popup_title_size'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_ptitle_weight"><?php esc_html_e( 'Popup Título: Grosor', 'testimonios-wp' ); ?></label>
+					<select id="twp_v_ptitle_weight" name="twp_cfg[popup_title_weight]">
+						<?php foreach ( array( '400' => 'Normal (400)', '500' => 'Medium (500)', '600' => 'SemiBold (600)', '700' => 'Bold (700)', '800' => 'ExtraBold (800)' ) as $w => $wl ) : ?>
+							<option value="<?php echo esc_attr( $w ); ?>" <?php selected( (string) $cfg['popup_title_weight'], $w ); ?>><?php echo esc_html( $wl ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_ptext_color"><?php esc_html_e( 'Popup Contenido: Color', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_v_ptext_color" name="twp_cfg[popup_text_color]" value="<?php echo esc_attr( (string) $cfg['popup_text_color'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_ptext_size"><?php esc_html_e( 'Popup Contenido: Tamaño (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_v_ptext_size" min="12" max="32" name="twp_cfg[popup_text_size]" value="<?php echo esc_attr( (string) $cfg['popup_text_size'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_ptext_weight"><?php esc_html_e( 'Popup Contenido: Grosor', 'testimonios-wp' ); ?></label>
+					<select id="twp_v_ptext_weight" name="twp_cfg[popup_text_weight]">
+						<?php foreach ( array( '300' => 'Light (300)', '400' => 'Normal (400)', '500' => 'Medium (500)', '600' => 'SemiBold (600)', '700' => 'Bold (700)' ) as $w => $wl ) : ?>
+							<option value="<?php echo esc_attr( $w ); ?>" <?php selected( (string) $cfg['popup_text_weight'], $w ); ?>><?php echo esc_html( $wl ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</div>
@@ -729,6 +768,12 @@ final class ViewsBuilder {
 			'text_color'         => sanitize_hex_color( (string) ( $raw['text_color'] ?? '' ) ) ?: $defaults['text_color'],
 			'text_size'          => max( 11, min( 32, absint( $raw['text_size'] ?? 15 ) ) ),
 			'text_weight'        => in_array( (string) ( $raw['text_weight'] ?? '400' ), array( '300', '400', '500', '600', '700' ), true ) ? (string) $raw['text_weight'] : '400',
+			'popup_title_color'  => sanitize_hex_color( (string) ( $raw['popup_title_color'] ?? '' ) ) ?: $defaults['popup_title_color'],
+			'popup_title_size'   => max( 14, min( 48, absint( $raw['popup_title_size'] ?? 22 ) ) ),
+			'popup_title_weight' => in_array( (string) ( $raw['popup_title_weight'] ?? '700' ), array( '400', '500', '600', '700', '800' ), true ) ? (string) $raw['popup_title_weight'] : '700',
+			'popup_text_color'   => sanitize_hex_color( (string) ( $raw['popup_text_color'] ?? '' ) ) ?: $defaults['popup_text_color'],
+			'popup_text_size'    => max( 12, min( 32, absint( $raw['popup_text_size'] ?? 16 ) ) ),
+			'popup_text_weight'  => in_array( (string) ( $raw['popup_text_weight'] ?? '400' ), array( '300', '400', '500', '600', '700' ), true ) ? (string) $raw['popup_text_weight'] : '400',
 			'btn_bg'             => sanitize_hex_color( (string) ( $raw['btn_bg'] ?? '' ) ) ?: $defaults['btn_bg'],
 			'btn_bg_hover'       => sanitize_hex_color( (string) ( $raw['btn_bg_hover'] ?? '' ) ) ?: $defaults['btn_bg_hover'],
 			'btn_text_color'     => sanitize_hex_color( (string) ( $raw['btn_text_color'] ?? '' ) ) ?: $defaults['btn_text_color'],

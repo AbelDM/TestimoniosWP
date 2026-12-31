@@ -10,25 +10,51 @@
 	const cfgGlobal = window.twpFrontendData || { ajaxUrl: '', nonce: '', i18n: {} };
 
 	/**
-	 * Abre un modal accesible (para Video Lightbox o Leer Más Popup).
+	 * Abre un modal accesible con botón cerrar pequeño fuera del popup
+	 * y variables CSS heredadas de la vista.
 	 *
 	 * @param {HTMLElement} contentNode
 	 * @param {boolean} isVideo
+	 * @param {HTMLElement|null} sourceRoot
 	 */
-	const openModal = (contentNode, isVideo = false) => {
+	const openModal = (contentNode, isVideo = false, sourceRoot = null) => {
 		const backdrop = document.createElement('div');
 		backdrop.className = 'twp-modal-backdrop';
 		backdrop.setAttribute('role', 'dialog');
 		backdrop.setAttribute('aria-modal', 'true');
 
-		const dialog = document.createElement('div');
-		dialog.className = isVideo ? 'twp-modal-dialog twp-modal-dialog--video' : 'twp-modal-dialog';
+		if (sourceRoot) {
+			const cs = getComputedStyle(sourceRoot);
+			[
+				'--twp-popup-title-color',
+				'--twp-popup-title-size',
+				'--twp-popup-title-weight',
+				'--twp-popup-text-color',
+				'--twp-popup-text-size',
+				'--twp-popup-text-weight',
+				'--twp-primary',
+			].forEach((prop) => {
+				const val = cs.getPropertyValue(prop).trim();
+				if (val) {
+					backdrop.style.setProperty(prop, val);
+				}
+			});
+		}
+
+		const wrap = document.createElement('div');
+		wrap.className = 'twp-modal-wrap';
+
+		const topbar = document.createElement('div');
+		topbar.className = 'twp-modal-topbar';
 
 		const closeBtn = document.createElement('button');
 		closeBtn.type = 'button';
 		closeBtn.className = 'twp-modal-close';
 		closeBtn.setAttribute('aria-label', cfgGlobal.i18n.close || 'Cerrar');
 		closeBtn.innerHTML = '&times;';
+
+		const dialog = document.createElement('div');
+		dialog.className = isVideo ? 'twp-modal-dialog twp-modal-dialog--video' : 'twp-modal-dialog';
 
 		const close = () => {
 			document.removeEventListener('keydown', onKey);
@@ -49,9 +75,11 @@
 		});
 		document.addEventListener('keydown', onKey);
 
-		dialog.appendChild(closeBtn);
+		topbar.appendChild(closeBtn);
 		dialog.appendChild(contentNode);
-		backdrop.appendChild(dialog);
+		wrap.appendChild(topbar);
+		wrap.appendChild(dialog);
+		backdrop.appendChild(wrap);
 		document.body.appendChild(backdrop);
 		closeBtn.focus();
 	};
@@ -159,24 +187,42 @@
 
 					if (mode === 'popup') {
 						const box = document.createElement('div');
+						box.className = 'twp-modal-content';
 						const title = readBtn.getAttribute('data-title') || '';
 						const author = readBtn.getAttribute('data-author') || '';
+						const role = readBtn.getAttribute('data-role') || '';
+						const company = readBtn.getAttribute('data-company') || '';
+
 						if (title) {
 							const h = document.createElement('h3');
+							h.className = 'twp-modal-title';
 							h.textContent = title;
 							box.appendChild(h);
 						}
 						const body = document.createElement('div');
+						body.className = 'twp-modal-body';
 						body.innerHTML = full.innerHTML;
 						box.appendChild(body);
-						if (author) {
-							const p = document.createElement('p');
-							p.style.fontWeight = '600';
-							p.style.marginTop = '12px';
-							p.textContent = '— ' + author;
-							box.appendChild(p);
+
+						if (author || company || role) {
+							const meta = document.createElement('div');
+							meta.className = 'twp-modal-footer';
+							if (author) {
+								const p = document.createElement('div');
+								p.className = 'twp-modal-author';
+								p.textContent = author;
+								meta.appendChild(p);
+							}
+							const orgParts = [role, company].filter(Boolean);
+							if (orgParts.length > 0) {
+								const org = document.createElement('div');
+								org.className = 'twp-modal-org';
+								org.textContent = orgParts.join(' · ');
+								meta.appendChild(org);
+							}
+							box.appendChild(meta);
 						}
-						openModal(box, false);
+						openModal(box, false, this.root);
 					} else {
 						const expanded = !full.hidden;
 						full.hidden = expanded;

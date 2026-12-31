@@ -274,6 +274,8 @@ final class Renderer {
 								class="twp-read-more"
 								data-twp-read-more="<?php echo esc_attr( $read_mode ); ?>"
 								data-author="<?php echo esc_attr( $author_name ); ?>"
+								data-role="<?php echo esc_attr( $author_role ); ?>"
+								data-company="<?php echo esc_attr( $author_company ); ?>"
 								data-title="<?php echo esc_attr( $post->post_title ); ?>">
 								<?php echo esc_html( $read_label ); ?>
 							</button>
@@ -557,9 +559,15 @@ final class Renderer {
 			'--twp-title-color'  => (string) ( $config['title_color'] ?? '#0f172a' ),
 			'--twp-title-size'   => (int) ( $config['title_size'] ?? 18 ) . 'px',
 			'--twp-title-weight' => (string) ( $config['title_weight'] ?? '700' ),
-			'--twp-text'         => (string) $config['text_color'],
-			'--twp-text-size'    => (int) ( $config['text_size'] ?? 15 ) . 'px',
-			'--twp-text-weight'  => (string) ( $config['text_weight'] ?? '400' ),
+			'--twp-text'               => (string) $config['text_color'],
+			'--twp-text-size'          => (int) ( $config['text_size'] ?? 15 ) . 'px',
+			'--twp-text-weight'        => (string) ( $config['text_weight'] ?? '400' ),
+			'--twp-popup-title-color'  => (string) ( $config['popup_title_color'] ?? '#0f172a' ),
+			'--twp-popup-title-size'   => (int) ( $config['popup_title_size'] ?? 22 ) . 'px',
+			'--twp-popup-title-weight' => (string) ( $config['popup_title_weight'] ?? '700' ),
+			'--twp-popup-text-color'   => (string) ( $config['popup_text_color'] ?? '#1e293b' ),
+			'--twp-popup-text-size'    => (int) ( $config['popup_text_size'] ?? 16 ) . 'px',
+			'--twp-popup-text-weight'  => (string) ( $config['popup_text_weight'] ?? '400' ),
 			'--twp-btn-bg'       => (string) ( $config['btn_bg'] ?? $config['primary_color'] ),
 			'--twp-btn-bg-hover' => (string) ( $config['btn_bg_hover'] ?? '#1d4ed8' ),
 			'--twp-btn-text'     => (string) ( $config['btn_text_color'] ?? '#ffffff' ),

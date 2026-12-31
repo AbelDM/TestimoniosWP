@@ -20,12 +20,19 @@
 	gap: 16px;
 }
 
-.twp-hp {
+.twp-hp,
+.twp-hp * {
+	display: none !important;
+	visibility: hidden !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
 	position: absolute !important;
-	left: -9999px !important;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
+	left: -99999px !important;
+	width: 0 !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
 }
 
 .twp-fgroup {

@@ -236,13 +236,6 @@ final class FormRenderer {
 			<input type="hidden" name="form_id" value="<?php echo esc_attr( (string) $form_id ); ?>" />
 			<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'twp_submit_form_' . $form_id ) ); ?>" />
 
-			<?php if ( ! empty( $settings['enable_honeypot'] ) ) : ?>
-				<div class="twp-hp" aria-hidden="true">
-					<label for="<?php echo esc_attr( $uid ); ?>-hp">Website</label>
-					<input type="text" id="<?php echo esc_attr( $uid ); ?>-hp" name="twp_website_hp" value="" tabindex="-1" autocomplete="off" />
-				</div>
-			<?php endif; ?>
-
 			<?php foreach ( $fields as $key => $field ) : ?>
 				<?php
 				if ( empty( $field['enabled'] ) ) {
@@ -350,6 +343,12 @@ final class FormRenderer {
 			</div>
 
 			<div class="twp-form-feedback" data-twp-form-feedback aria-live="polite"></div>
+
+			<?php if ( ! empty( $settings['enable_honeypot'] ) ) : ?>
+				<div class="twp-hp" aria-hidden="true" style="display:none !important;visibility:hidden !important;height:0 !important;width:0 !important;overflow:hidden !important;position:absolute !important;left:-99999px !important;">
+					<input type="text" name="twp_website_hp" value="" tabindex="-1" autocomplete="off" style="display:none !important;" />
+				</div>
+			<?php endif; ?>
 		</form>
 		<?php
 		return (string) ob_get_clean();

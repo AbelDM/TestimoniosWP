@@ -45,6 +45,34 @@ final class Updater {
 		add_filter( 'plugins_api', array( $this, 'plugin_info_modal' ), 20, 3 );
 		add_action( 'upgrader_process_complete', array( $this, 'purge_cache_after_upgrade' ), 10, 2 );
 		add_action( 'admin_post_testwp_check_updates', array( $this, 'handle_manual_check' ) );
+		add_filter( 'plugin_action_links_' . TESTWP_PLUGIN_BASENAME, array( $this, 'add_plugin_action_links' ) );
+	}
+
+	/**
+	 * Añade el enlace "Buscar actualizaciones" y "Ajustes" directamente en la lista de Plugins.
+	 *
+	 * @param mixed $links Enlaces actuales del plugin.
+	 * @return mixed
+	 */
+	public function add_plugin_action_links( mixed $links ): mixed {
+		if ( ! is_array( $links ) ) {
+			return $links;
+		}
+
+		$check_url = wp_nonce_url(
+			admin_url( 'admin-post.php?action=testwp_check_updates' ),
+			'testwp_check_updates_action'
+		);
+
+		$settings_url = admin_url( 'admin.php?page=testwp-settings' );
+
+		array_unshift(
+			$links,
+			sprintf( '<a href="%s">%s</a>', esc_url( $check_url ), esc_html__( 'Buscar actualizaciones', 'testimonios-wp' ) ),
+			sprintf( '<a href="%s">%s</a>', esc_url( $settings_url ), esc_html__( 'Ajustes', 'testimonios-wp' ) )
+		);
+
+		return $links;
 	}
 
 	/**

@@ -304,15 +304,6 @@ final class FormBuilder {
 				</div>
 
 				<div class="twp-field">
-					<label for="twp_f_def_rating"><?php esc_html_e( 'Estrellas preseleccionadas', 'testimonios-wp' ); ?></label>
-					<select id="twp_f_def_rating" name="twp_fcfg[default_rating]">
-						<?php for ( $r = 5; $r >= 1; $r-- ) : ?>
-							<option value="<?php echo esc_attr( (string) $r ); ?>" <?php selected( (int) $cfg['default_rating'], $r ); ?>><?php echo esc_html( $r . ' ★' ); ?></option>
-						<?php endfor; ?>
-					</select>
-				</div>
-
-				<div class="twp-field">
 					<label for="twp_f_group"><?php esc_html_e( 'Asignar automáticamente al Grupo', 'testimonios-wp' ); ?></label>
 					<select id="twp_f_group" name="twp_fcfg[assign_group_id]">
 						<option value="0"><?php esc_html_e( '— Ninguno —', 'testimonios-wp' ); ?></option>

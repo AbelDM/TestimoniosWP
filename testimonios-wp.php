@@ -3,7 +3,7 @@
  * Plugin Name:       TestimoniosWP
  * Plugin URI:        https://github.com/AbelDM/TestimoniosWP
  * Description:       Sistema profesional de testimonios, reseñas, video-testimonios WebRTC, layouts avanzados sin jQuery, Schema JSON-LD, formularios ilimitados con QR/Webhooks e Inteligencia Artificial.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Abel Daza
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Constantes globales del plugin TestimoniosWP.
  */
 if ( ! defined( 'TESTWP_VERSION' ) ) {
-	define( 'TESTWP_VERSION', '1.0.3' );
+	define( 'TESTWP_VERSION', '1.0.4' );
 }
 if ( ! defined( 'TESTWP_PLUGIN_FILE' ) ) {
 	define( 'TESTWP_PLUGIN_FILE', __FILE__ );

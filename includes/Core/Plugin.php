@@ -103,6 +103,33 @@ final class Plugin {
 			( new ImportExport() )->register();
 
 			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
+			add_action( 'admin_notices', array( $this, 'maybe_show_activation_error' ) );
+		}
+
+		add_action( 'init', array( $this, 'maybe_flush_rewrite_rules' ), 99 );
+	}
+
+	/**
+	 * Refresca rewrite rules de forma diferida tras la activación.
+	 */
+	public function maybe_flush_rewrite_rules(): void {
+		if ( '1' === (string) get_option( 'twp_flush_rewrite_rules', '' ) ) {
+			delete_option( 'twp_flush_rewrite_rules' );
+			flush_rewrite_rules();
+		}
+	}
+
+	/**
+	 * Muestra cualquier error capturado durante la activación.
+	 */
+	public function maybe_show_activation_error(): void {
+		$err = get_transient( 'twp_activation_error' );
+		if ( is_string( $err ) && '' !== $err ) {
+			delete_transient( 'twp_activation_error' );
+			printf(
+				'<div class="notice notice-error"><p><strong>TestimoniosWP:</strong> %s</p></div>',
+				esc_html( $err )
+			);
 		}
 	}
 

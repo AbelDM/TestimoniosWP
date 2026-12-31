@@ -28,22 +28,26 @@ final class Activator {
 	 * @param mixed $network_wide Si se activa a nivel de red en Multisite.
 	 */
 	public static function activate( mixed $network_wide = false ): void {
-		$is_network = (bool) $network_wide;
-		if ( is_multisite() && $is_network ) {
-			$site_ids = get_sites( array( 'fields' => 'ids' ) );
-			foreach ( $site_ids as $site_id ) {
-				switch_to_blog( (int) $site_id );
-				self::activate_single_site();
-				restore_current_blog();
+		try {
+			$is_network = (bool) $network_wide;
+			if ( is_multisite() && $is_network ) {
+				$site_ids = get_sites( array( 'fields' => 'ids' ) );
+				foreach ( $site_ids as $site_id ) {
+					switch_to_blog( (int) $site_id );
+					self::activate_single_site();
+					restore_current_blog();
+				}
+				return;
 			}
-			return;
-		}
 
-		self::activate_single_site();
+			self::activate_single_site();
+		} catch ( \Throwable $e ) {
+			set_transient( 'twp_activation_error', $e->getMessage() . ' in ' . basename( $e->getFile() ) . ':' . $e->getLine(), 300 );
+		}
 	}
 
 	/**
-	 * Inicializa opciones por defecto y reglas de reescritura para un sitio.
+	 * Inicializa opciones por defecto y programa el refresco de rewrite rules.
 	 */
 	private static function activate_single_site(): void {
 		$defaults = self::get_default_settings();
@@ -55,13 +59,7 @@ final class Activator {
 
 		update_option( 'twp_settings', array_merge( $defaults, $current ) );
 		update_option( 'twp_version', TWP_VERSION );
-
-		// Registrar CPT y taxonomía antes de limpiar rewrite rules.
-		$post_types = new PostTypes();
-		$post_types->register_post_types();
-		$post_types->register_taxonomies();
-
-		flush_rewrite_rules();
+		update_option( 'twp_flush_rewrite_rules', '1' );
 	}
 
 	/**

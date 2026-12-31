@@ -3,7 +3,7 @@
  * Plugin Name:       TestimoniosWP
  * Plugin URI:        https://github.com/AbelDM/TestimoniosWP
  * Description:       Sistema profesional de testimonios, reseñas, video-testimonios WebRTC, layouts avanzados sin jQuery, Schema JSON-LD, formularios ilimitados con QR/Webhooks e Inteligencia Artificial.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Abel Daza
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Constantes globales del plugin TestimoniosWP.
  */
 if ( ! defined( 'TWP_VERSION' ) ) {
-	define( 'TWP_VERSION', '1.0.0' );
+	define( 'TWP_VERSION', '1.0.1' );
 }
 if ( ! defined( 'TWP_PLUGIN_FILE' ) ) {
 	define( 'TWP_PLUGIN_FILE', __FILE__ );
@@ -68,7 +68,21 @@ if ( version_compare( PHP_VERSION, '8.1.0', '<' ) ) {
 /**
  * Autoloader PSR-4 para el namespace TestimoniosWP\.
  */
-require_once TWP_PLUGIN_DIR . 'includes/Core/Autoloader.php';
+$twp_autoloader = TWP_PLUGIN_DIR . 'includes/Core/Autoloader.php';
+if ( ! is_readable( $twp_autoloader ) ) {
+	add_action(
+		'admin_notices',
+		static function (): void {
+			printf(
+				'<div class="notice notice-error"><p>%s</p></div>',
+				esc_html__( 'TestimoniosWP: falta el archivo includes/Core/Autoloader.php. Reinstala el plugin desde el archivo ZIP oficial.', 'testimonios-wp' )
+			);
+		}
+	);
+	return;
+}
+
+require_once $twp_autoloader;
 \TestimoniosWP\Core\Autoloader::register();
 
 /**
@@ -82,8 +96,10 @@ register_deactivation_hook( __FILE__, array( \TestimoniosWP\Core\Deactivator::cl
  *
  * @return \TestimoniosWP\Core\Plugin
  */
-function twp_plugin(): \TestimoniosWP\Core\Plugin {
-	return \TestimoniosWP\Core\Plugin::instance();
+if ( ! function_exists( 'twp_plugin' ) ) {
+	function twp_plugin(): \TestimoniosWP\Core\Plugin {
+		return \TestimoniosWP\Core\Plugin::instance();
+	}
 }
 
 /**

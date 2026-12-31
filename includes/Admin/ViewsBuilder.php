@@ -190,11 +190,26 @@ final class ViewsBuilder {
 			'cols_tablet'        => 2,
 			'cols_mobile'        => 1,
 			'gap'                => 20,
-			// Apariencia.
+			// Apariencia y Fondo de Tarjeta.
 			'primary_color'      => '#2563eb',
 			'secondary_color'    => '#0f172a',
 			'card_bg'            => '#ffffff',
+			// Título de la tarjeta.
+			'title_color'        => '#0f172a',
+			'title_size'         => 18,
+			'title_weight'       => '700',
+			// Textos del testimonio.
 			'text_color'         => '#1e293b',
+			'text_size'          => 15,
+			'text_weight'        => '400',
+			// Botones de la vista.
+			'btn_bg'             => '#2563eb',
+			'btn_bg_hover'       => '#1d4ed8',
+			'btn_text_color'     => '#ffffff',
+			'btn_text_hover'     => '#ffffff',
+			'btn_font_size'      => 14,
+			'btn_font_weight'    => '600',
+			'btn_radius'         => 10,
 			'star_color'         => '#f59e0b',
 			'border_radius'      => 14,
 			'shadow_style'       => 'soft', // none | soft | strong | inset.
@@ -202,6 +217,7 @@ final class ViewsBuilder {
 			'equal_height'       => true,
 			'show_quotes'        => true,
 			'avatar_shape'       => 'circle', // circle | rounded | square.
+			'avatar_size'        => 96,
 			'avatar_zoom'        => true,
 			'avatar_shadow'      => true,
 			'google_font'        => '', // Vacío = fuente del sistema.
@@ -214,7 +230,7 @@ final class ViewsBuilder {
 			'group_ids'          => array(),
 			'specific_ids'       => '',
 			'exclude_ids'        => '',
-			'orderby'            => 'menu_order', // menu_order | date | rating | rand.
+			'orderby'            => 'menu_order', // menu_order | date | rand.
 			'order'              => 'ASC',
 			'per_page'           => 9,
 			'min_rating'         => 0.0,
@@ -227,11 +243,11 @@ final class ViewsBuilder {
 			'show_avatar'        => true,
 			'show_title'         => true,
 			'show_content'       => true,
-			'show_rating'        => true,
+			'show_rating'        => false,
 			'show_author_name'   => true,
 			'show_role_company'  => true,
 			'show_location'      => true,
-			'show_date'          => true,
+			'show_date'          => false,
 			'show_verified'      => true,
 			'show_socials'       => true,
 			'show_video'         => true,
@@ -320,7 +336,7 @@ final class ViewsBuilder {
 		}
 		?>
 		<div class="twp-builder">
-			<h3 class="twp-section-title"><?php esc_html_e( '1. Layout, Tema y Estrellas', 'testimonios-wp' ); ?></h3>
+			<h3 class="twp-section-title"><?php esc_html_e( '1. Layout y Tema Visual', 'testimonios-wp' ); ?></h3>
 			<div class="twp-meta-grid">
 				<div class="twp-field">
 					<label for="twp_v_layout"><?php esc_html_e( 'Layout', 'testimonios-wp' ); ?></label>
@@ -336,15 +352,6 @@ final class ViewsBuilder {
 					<select id="twp_v_theme" name="twp_cfg[theme]">
 						<?php foreach ( $themes as $k => $label ) : ?>
 							<option value="<?php echo esc_attr( $k ); ?>" <?php selected( (string) $cfg['theme'], $k ); ?>><?php echo esc_html( $label ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</div>
-
-				<div class="twp-field">
-					<label for="twp_v_star_style"><?php esc_html_e( 'Estilo de Estrellas (15 estilos)', 'testimonios-wp' ); ?></label>
-					<select id="twp_v_star_style" name="twp_cfg[star_style]">
-						<?php foreach ( $star_styles as $k => $label ) : ?>
-							<option value="<?php echo esc_attr( $k ); ?>" <?php selected( (string) $cfg['star_style'], $k ); ?>><?php echo esc_html( $label ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</div>
@@ -374,8 +381,12 @@ final class ViewsBuilder {
 				</div>
 			</div>
 
-			<h3 class="twp-section-title"><?php esc_html_e( '2. Colores, Tipografía y Estilo de Tarjeta', 'testimonios-wp' ); ?></h3>
+			<h3 class="twp-section-title"><?php esc_html_e( '2. Tarjetas, Título, Textos y Botones', 'testimonios-wp' ); ?></h3>
 			<div class="twp-meta-grid">
+				<div class="twp-field">
+					<label for="twp_v_bg"><?php esc_html_e( 'Color de Fondo de Tarjeta', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_v_bg" name="twp_cfg[card_bg]" value="<?php echo esc_attr( (string) $cfg['card_bg'] ); ?>" />
+				</div>
 				<div class="twp-field">
 					<label for="twp_v_primary"><?php esc_html_e( 'Color Primario / Acento', 'testimonios-wp' ); ?></label>
 					<input type="color" id="twp_v_primary" name="twp_cfg[primary_color]" value="<?php echo esc_attr( (string) $cfg['primary_color'] ); ?>" />
@@ -385,19 +396,75 @@ final class ViewsBuilder {
 					<input type="color" id="twp_v_secondary" name="twp_cfg[secondary_color]" value="<?php echo esc_attr( (string) $cfg['secondary_color'] ); ?>" />
 				</div>
 				<div class="twp-field">
-					<label for="twp_v_bg"><?php esc_html_e( 'Fondo de Tarjeta', 'testimonios-wp' ); ?></label>
-					<input type="color" id="twp_v_bg" name="twp_cfg[card_bg]" value="<?php echo esc_attr( (string) $cfg['card_bg'] ); ?>" />
+					<label for="twp_v_title_color"><?php esc_html_e( 'Título: Color', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_v_title_color" name="twp_cfg[title_color]" value="<?php echo esc_attr( (string) $cfg['title_color'] ); ?>" />
 				</div>
 				<div class="twp-field">
-					<label for="twp_v_text"><?php esc_html_e( 'Color de Texto', 'testimonios-wp' ); ?></label>
+					<label for="twp_v_title_size"><?php esc_html_e( 'Título: Tamaño (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_v_title_size" min="12" max="48" name="twp_cfg[title_size]" value="<?php echo esc_attr( (string) $cfg['title_size'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_title_weight"><?php esc_html_e( 'Título: Grosor', 'testimonios-wp' ); ?></label>
+					<select id="twp_v_title_weight" name="twp_cfg[title_weight]">
+						<?php foreach ( array( '400' => 'Normal (400)', '500' => 'Medium (500)', '600' => 'SemiBold (600)', '700' => 'Bold (700)', '800' => 'ExtraBold (800)' ) as $w => $wl ) : ?>
+							<option value="<?php echo esc_attr( $w ); ?>" <?php selected( (string) $cfg['title_weight'], $w ); ?>><?php echo esc_html( $wl ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_text"><?php esc_html_e( 'Texto: Color', 'testimonios-wp' ); ?></label>
 					<input type="color" id="twp_v_text" name="twp_cfg[text_color]" value="<?php echo esc_attr( (string) $cfg['text_color'] ); ?>" />
 				</div>
 				<div class="twp-field">
-					<label for="twp_v_star_color"><?php esc_html_e( 'Color de Estrellas', 'testimonios-wp' ); ?></label>
-					<input type="color" id="twp_v_star_color" name="twp_cfg[star_color]" value="<?php echo esc_attr( (string) $cfg['star_color'] ); ?>" />
+					<label for="twp_v_text_size"><?php esc_html_e( 'Texto: Tamaño (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_v_text_size" min="11" max="32" name="twp_cfg[text_size]" value="<?php echo esc_attr( (string) $cfg['text_size'] ); ?>" />
 				</div>
 				<div class="twp-field">
-					<label for="twp_v_radius"><?php esc_html_e( 'Radio de Borde (px)', 'testimonios-wp' ); ?></label>
+					<label for="twp_v_text_weight"><?php esc_html_e( 'Texto: Grosor', 'testimonios-wp' ); ?></label>
+					<select id="twp_v_text_weight" name="twp_cfg[text_weight]">
+						<?php foreach ( array( '300' => 'Light (300)', '400' => 'Normal (400)', '500' => 'Medium (500)', '600' => 'SemiBold (600)', '700' => 'Bold (700)' ) as $w => $wl ) : ?>
+							<option value="<?php echo esc_attr( $w ); ?>" <?php selected( (string) $cfg['text_weight'], $w ); ?>><?php echo esc_html( $wl ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_btn_bg"><?php esc_html_e( 'Botones: Fondo', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_v_btn_bg" name="twp_cfg[btn_bg]" value="<?php echo esc_attr( (string) $cfg['btn_bg'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_btn_bg_hover"><?php esc_html_e( 'Botones: Fondo Hover', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_v_btn_bg_hover" name="twp_cfg[btn_bg_hover]" value="<?php echo esc_attr( (string) $cfg['btn_bg_hover'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_btn_text"><?php esc_html_e( 'Botones: Color de Texto', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_v_btn_text" name="twp_cfg[btn_text_color]" value="<?php echo esc_attr( (string) $cfg['btn_text_color'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_btn_text_hover"><?php esc_html_e( 'Botones: Color Texto Hover', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_v_btn_text_hover" name="twp_cfg[btn_text_hover]" value="<?php echo esc_attr( (string) $cfg['btn_text_hover'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_btn_size"><?php esc_html_e( 'Botones: Tamaño Texto (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_v_btn_size" min="11" max="26" name="twp_cfg[btn_font_size]" value="<?php echo esc_attr( (string) $cfg['btn_font_size'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_btn_weight"><?php esc_html_e( 'Botones: Grosor Texto', 'testimonios-wp' ); ?></label>
+					<select id="twp_v_btn_weight" name="twp_cfg[btn_font_weight]">
+						<?php foreach ( array( '400' => 'Normal (400)', '500' => 'Medium (500)', '600' => 'SemiBold (600)', '700' => 'Bold (700)' ) as $w => $wl ) : ?>
+							<option value="<?php echo esc_attr( $w ); ?>" <?php selected( (string) $cfg['btn_font_weight'], $w ); ?>><?php echo esc_html( $wl ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_btn_radius"><?php esc_html_e( 'Botones: Radio de Borde (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_v_btn_radius" min="0" max="50" name="twp_cfg[btn_radius]" value="<?php echo esc_attr( (string) $cfg['btn_radius'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_avatar_size"><?php esc_html_e( 'Tamaño de Foto / Avatar (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_v_avatar_size" min="48" max="200" name="twp_cfg[avatar_size]" value="<?php echo esc_attr( (string) $cfg['avatar_size'] ); ?>" />
+				</div>
+				<div class="twp-field">
+					<label for="twp_v_radius"><?php esc_html_e( 'Radio de Borde Tarjeta (px)', 'testimonios-wp' ); ?></label>
 					<input type="number" id="twp_v_radius" min="0" max="40" name="twp_cfg[border_radius]" value="<?php echo esc_attr( (string) $cfg['border_radius'] ); ?>" />
 				</div>
 				<div class="twp-field">
@@ -521,7 +588,6 @@ final class ViewsBuilder {
 				<?php
 				$toggles = array(
 					'show_group_filter'  => __( 'Filtro AJAX por Grupo', 'testimonios-wp' ),
-					'show_rating_filter' => __( 'Filtro AJAX por Estrellas', 'testimonios-wp' ),
 					'show_search'        => __( 'Búsqueda AJAX instantánea', 'testimonios-wp' ),
 					'equal_height'       => __( 'Altura igualada de tarjetas', 'testimonios-wp' ),
 					'show_quotes'        => __( 'Comillas decorativas', 'testimonios-wp' ),
@@ -531,13 +597,11 @@ final class ViewsBuilder {
 					'loop'               => __( 'Bucle infinito (Carousel/Slider)', 'testimonios-wp' ),
 					'show_arrows'        => __( 'Flechas de navegación', 'testimonios-wp' ),
 					'show_dots'          => __( 'Indicadores (Dots)', 'testimonios-wp' ),
-					'show_avatar'        => __( 'Mostrar Avatar', 'testimonios-wp' ),
+					'show_avatar'        => __( 'Mostrar Foto / Avatar', 'testimonios-wp' ),
 					'show_title'         => __( 'Mostrar Título', 'testimonios-wp' ),
-					'show_rating'        => __( 'Mostrar Estrellas', 'testimonios-wp' ),
 					'show_author_name'   => __( 'Mostrar Nombre', 'testimonios-wp' ),
 					'show_role_company'  => __( 'Mostrar Cargo y Empresa', 'testimonios-wp' ),
 					'show_location'      => __( 'Mostrar Ubicación y Bandera', 'testimonios-wp' ),
-					'show_date'          => __( 'Mostrar Fecha', 'testimonios-wp' ),
 					'show_verified'      => __( 'Mostrar Cliente Verificado', 'testimonios-wp' ),
 					'show_socials'       => __( 'Mostrar Perfiles Sociales', 'testimonios-wp' ),
 					'show_video'         => __( 'Mostrar Video Facade', 'testimonios-wp' ),
@@ -659,7 +723,19 @@ final class ViewsBuilder {
 			'primary_color'      => sanitize_hex_color( (string) ( $raw['primary_color'] ?? '' ) ) ?: $defaults['primary_color'],
 			'secondary_color'    => sanitize_hex_color( (string) ( $raw['secondary_color'] ?? '' ) ) ?: $defaults['secondary_color'],
 			'card_bg'            => sanitize_hex_color( (string) ( $raw['card_bg'] ?? '' ) ) ?: $defaults['card_bg'],
+			'title_color'        => sanitize_hex_color( (string) ( $raw['title_color'] ?? '' ) ) ?: $defaults['title_color'],
+			'title_size'         => max( 12, min( 48, absint( $raw['title_size'] ?? 18 ) ) ),
+			'title_weight'       => in_array( (string) ( $raw['title_weight'] ?? '700' ), array( '400', '500', '600', '700', '800' ), true ) ? (string) $raw['title_weight'] : '700',
 			'text_color'         => sanitize_hex_color( (string) ( $raw['text_color'] ?? '' ) ) ?: $defaults['text_color'],
+			'text_size'          => max( 11, min( 32, absint( $raw['text_size'] ?? 15 ) ) ),
+			'text_weight'        => in_array( (string) ( $raw['text_weight'] ?? '400' ), array( '300', '400', '500', '600', '700' ), true ) ? (string) $raw['text_weight'] : '400',
+			'btn_bg'             => sanitize_hex_color( (string) ( $raw['btn_bg'] ?? '' ) ) ?: $defaults['btn_bg'],
+			'btn_bg_hover'       => sanitize_hex_color( (string) ( $raw['btn_bg_hover'] ?? '' ) ) ?: $defaults['btn_bg_hover'],
+			'btn_text_color'     => sanitize_hex_color( (string) ( $raw['btn_text_color'] ?? '' ) ) ?: $defaults['btn_text_color'],
+			'btn_text_hover'     => sanitize_hex_color( (string) ( $raw['btn_text_hover'] ?? '' ) ) ?: $defaults['btn_text_hover'],
+			'btn_font_size'      => max( 11, min( 26, absint( $raw['btn_font_size'] ?? 14 ) ) ),
+			'btn_font_weight'    => in_array( (string) ( $raw['btn_font_weight'] ?? '600' ), array( '400', '500', '600', '700' ), true ) ? (string) $raw['btn_font_weight'] : '600',
+			'btn_radius'         => max( 0, min( 50, absint( $raw['btn_radius'] ?? 10 ) ) ),
 			'star_color'         => sanitize_hex_color( (string) ( $raw['star_color'] ?? '' ) ) ?: $defaults['star_color'],
 			'border_radius'      => max( 0, min( 40, absint( $raw['border_radius'] ?? 14 ) ) ),
 			'shadow_style'       => in_array( $shadow, array( 'none', 'soft', 'strong', 'inset' ), true ) ? $shadow : 'soft',
@@ -667,6 +743,7 @@ final class ViewsBuilder {
 			'equal_height'       => ! empty( $raw['equal_height'] ),
 			'show_quotes'        => ! empty( $raw['show_quotes'] ),
 			'avatar_shape'       => in_array( $shape, array( 'circle', 'rounded', 'square' ), true ) ? $shape : 'circle',
+			'avatar_size'        => max( 48, min( 200, absint( $raw['avatar_size'] ?? 96 ) ) ),
 			'avatar_zoom'        => ! empty( $raw['avatar_zoom'] ),
 			'avatar_shadow'      => ! empty( $raw['avatar_shadow'] ),
 			'google_font'        => in_array( $gfont, $allowed_fonts, true ) ? $gfont : '',

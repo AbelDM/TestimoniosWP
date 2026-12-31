@@ -176,18 +176,33 @@ final class FormRenderer {
 		$countries = Metaboxes::get_countries();
 
 		$form_inner = self::render_form_markup( $form_id, $uid, $cfg, $settings, $countries );
+		$css_vars   = sprintf(
+			'--twp-form-primary:%s;--twp-fbtn-bg:%s;--twp-fbtn-bg-hover:%s;--twp-fbtn-text:%s;--twp-fbtn-text-hover:%s;--twp-fbtn-size:%dpx;--twp-fbtn-weight:%s;--twp-fbtn-radius:%dpx;',
+			esc_attr( (string) ( $cfg['primary_color'] ?? '#2563eb' ) ),
+			esc_attr( (string) ( $cfg['btn_bg'] ?? $cfg['primary_color'] ?? '#2563eb' ) ),
+			esc_attr( (string) ( $cfg['btn_bg_hover'] ?? '#1d4ed8' ) ),
+			esc_attr( (string) ( $cfg['btn_text_color'] ?? '#ffffff' ) ),
+			esc_attr( (string) ( $cfg['btn_text_hover'] ?? '#ffffff' ) ),
+			(int) ( $cfg['btn_font_size'] ?? 15 ),
+			esc_attr( (string) ( $cfg['btn_font_weight'] ?? '600' ) ),
+			(int) ( $cfg['btn_radius'] ?? 10 )
+		);
 
 		if ( 'popup' === $mode ) {
 			ob_start();
 			?>
-			<div class="twp-form-popup-wrap" style="--twp-form-primary:<?php echo esc_attr( (string) $cfg['primary_color'] ); ?>;">
+			<div class="twp-form-popup-wrap" style="<?php echo esc_attr( $css_vars ); ?>">
 				<button type="button" class="twp-form-trigger" data-twp-open-form="<?php echo esc_attr( $uid ); ?>">
 					<?php echo esc_html( (string) $cfg['popup_button_label'] ); ?>
 				</button>
-				<div class="twp-form-modal" id="<?php echo esc_attr( $uid ); ?>-modal" data-twp-form-modal hidden role="dialog" aria-modal="true">
+				<div class="twp-form-modal" id="<?php echo esc_attr( $uid ); ?>-modal" data-twp-form-modal hidden role="dialog" aria-modal="true" style="<?php echo esc_attr( $css_vars ); ?>">
 					<div class="twp-form-modal__dialog">
-						<button type="button" class="twp-form-modal__close" data-twp-close-form aria-label="<?php esc_attr_e( 'Cerrar', 'testimonios-wp' ); ?>">&times;</button>
-						<?php echo $form_inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<div class="twp-form-modal__topbar">
+							<button type="button" class="twp-form-modal__close" data-twp-close-form aria-label="<?php esc_attr_e( 'Cerrar', 'testimonios-wp' ); ?>">&times;</button>
+						</div>
+						<div class="twp-form-modal__body">
+							<?php echo $form_inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -195,7 +210,7 @@ final class FormRenderer {
 			return (string) ob_get_clean();
 		}
 
-		return '<div class="twp-form-inline-wrap" style="--twp-form-primary:' . esc_attr( (string) $cfg['primary_color'] ) . ';">' . $form_inner . '</div>';
+		return '<div class="twp-form-inline-wrap" style="' . esc_attr( $css_vars ) . '">' . $form_inner . '</div>';
 	}
 
 	/**

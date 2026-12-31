@@ -261,12 +261,6 @@ final class Renderer {
 			<?php endif; ?>
 
 			<div class="twp-card__body">
-				<?php if ( ! empty( $config['show_rating'] ) && $rating > 0 ) : ?>
-					<div class="twp-card__rating">
-						<?php echo Icons::render_stars( $rating, (string) $config['star_style'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</div>
-				<?php endif; ?>
-
 				<?php if ( ! empty( $config['show_title'] ) && '' !== trim( $post->post_title ) ) : ?>
 					<h3 class="twp-card__title"><?php echo esc_html( $post->post_title ); ?></h3>
 				<?php endif; ?>
@@ -318,7 +312,7 @@ final class Renderer {
 						if ( $thumb_id ) {
 							echo wp_get_attachment_image(
 								$thumb_id,
-								'thumbnail',
+								'medium',
 								false,
 								array(
 									'loading'  => 'lazy',
@@ -368,9 +362,6 @@ final class Renderer {
 					<div class="twp-author__sub">
 						<?php if ( ! empty( $config['show_location'] ) && ! empty( $loc_parts ) ) : ?>
 							<span class="twp-author__location"><?php echo esc_html( implode( ', ', $loc_parts ) ); ?></span>
-						<?php endif; ?>
-						<?php if ( ! empty( $config['show_date'] ) && '' !== $display_date ) : ?>
-							<time class="twp-author__date"><?php echo esc_html( $display_date ); ?></time>
 						<?php endif; ?>
 					</div>
 
@@ -563,7 +554,20 @@ final class Renderer {
 			'--twp-primary'      => (string) $config['primary_color'],
 			'--twp-secondary'    => (string) $config['secondary_color'],
 			'--twp-card-bg'      => (string) $config['card_bg'],
+			'--twp-title-color'  => (string) ( $config['title_color'] ?? '#0f172a' ),
+			'--twp-title-size'   => (int) ( $config['title_size'] ?? 18 ) . 'px',
+			'--twp-title-weight' => (string) ( $config['title_weight'] ?? '700' ),
 			'--twp-text'         => (string) $config['text_color'],
+			'--twp-text-size'    => (int) ( $config['text_size'] ?? 15 ) . 'px',
+			'--twp-text-weight'  => (string) ( $config['text_weight'] ?? '400' ),
+			'--twp-btn-bg'       => (string) ( $config['btn_bg'] ?? $config['primary_color'] ),
+			'--twp-btn-bg-hover' => (string) ( $config['btn_bg_hover'] ?? '#1d4ed8' ),
+			'--twp-btn-text'     => (string) ( $config['btn_text_color'] ?? '#ffffff' ),
+			'--twp-btn-text-hov' => (string) ( $config['btn_text_hover'] ?? '#ffffff' ),
+			'--twp-btn-size'     => (int) ( $config['btn_font_size'] ?? 14 ) . 'px',
+			'--twp-btn-weight'   => (string) ( $config['btn_font_weight'] ?? '600' ),
+			'--twp-btn-radius'   => (int) ( $config['btn_radius'] ?? 10 ) . 'px',
+			'--twp-avatar-size'  => (int) ( $config['avatar_size'] ?? 96 ) . 'px',
 			'--twp-star-color'   => (string) $config['star_color'],
 			'--twp-radius'       => (int) $config['border_radius'] . 'px',
 			'--twp-gap'          => (int) $config['gap'] . 'px',

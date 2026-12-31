@@ -103,16 +103,13 @@ final class FormBuilder {
 	public static function get_default_fields(): array {
 		return array(
 			'author_name'    => array( 'label' => 'Nombre completo', 'enabled' => true, 'required' => true ),
-			'author_email'   => array( 'label' => 'Correo electrónico (privado)', 'enabled' => true, 'required' => true ),
-			'rating'         => array( 'label' => 'Tu calificación', 'enabled' => true, 'required' => true ),
-			'title'          => array( 'label' => 'Título de tu reseña', 'enabled' => true, 'required' => false ),
+			'title'          => array( 'label' => 'Título de tu testimonio', 'enabled' => true, 'required' => false ),
 			'content'        => array( 'label' => 'Cuéntanos tu experiencia', 'enabled' => true, 'required' => true ),
 			'author_role'    => array( 'label' => 'Cargo / Posición', 'enabled' => true, 'required' => false ),
 			'author_company' => array( 'label' => 'Empresa / Organización', 'enabled' => true, 'required' => false ),
 			'company_url'    => array( 'label' => 'Sitio web', 'enabled' => false, 'required' => false ),
 			'location'       => array( 'label' => 'Ciudad', 'enabled' => false, 'required' => false ),
 			'country'        => array( 'label' => 'País', 'enabled' => false, 'required' => false ),
-			'phone'          => array( 'label' => 'Teléfono (privado)', 'enabled' => false, 'required' => false ),
 			'avatar_upload'  => array( 'label' => 'Tu foto / Avatar', 'enabled' => true, 'required' => false ),
 			'video_record'   => array( 'label' => 'Grabar o subir Video Testimonio', 'enabled' => true, 'required' => false ),
 			'video_url'      => array( 'label' => 'Enlace de Video (YouTube / Vimeo)', 'enabled' => false, 'required' => false ),
@@ -134,6 +131,14 @@ final class FormBuilder {
 			'default_rating'        => 5,
 			'assign_group_id'       => 0,
 			'primary_color'         => '#2563eb',
+			// Estilos completos de botones del formulario (Popup y Enviar).
+			'btn_bg'                => '#2563eb',
+			'btn_bg_hover'          => '#1d4ed8',
+			'btn_text_color'        => '#ffffff',
+			'btn_text_hover'        => '#ffffff',
+			'btn_font_size'         => 15,
+			'btn_font_weight'       => '600',
+			'btn_radius'            => 10,
 			'fields'                => self::get_default_fields(),
 			// Moderación por formulario (-1 = heredar ajuste global).
 			'auto_publish_override' => -1.0,
@@ -329,8 +334,47 @@ final class FormBuilder {
 				</div>
 
 				<div class="twp-field">
-					<label for="twp_f_color"><?php esc_html_e( 'Color Primario', 'testimonios-wp' ); ?></label>
+					<label for="twp_f_color"><?php esc_html_e( 'Color Primario (Bordes / Foco)', 'testimonios-wp' ); ?></label>
 					<input type="color" id="twp_f_color" name="twp_fcfg[primary_color]" value="<?php echo esc_attr( (string) $cfg['primary_color'] ); ?>" />
+				</div>
+
+				<div class="twp-field">
+					<label for="twp_f_btn_bg"><?php esc_html_e( 'Botón: Color de Fondo', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_f_btn_bg" name="twp_fcfg[btn_bg]" value="<?php echo esc_attr( (string) $cfg['btn_bg'] ); ?>" />
+				</div>
+
+				<div class="twp-field">
+					<label for="twp_f_btn_bg_hover"><?php esc_html_e( 'Botón: Fondo Hover', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_f_btn_bg_hover" name="twp_fcfg[btn_bg_hover]" value="<?php echo esc_attr( (string) $cfg['btn_bg_hover'] ); ?>" />
+				</div>
+
+				<div class="twp-field">
+					<label for="twp_f_btn_text"><?php esc_html_e( 'Botón: Color de Texto', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_f_btn_text" name="twp_fcfg[btn_text_color]" value="<?php echo esc_attr( (string) $cfg['btn_text_color'] ); ?>" />
+				</div>
+
+				<div class="twp-field">
+					<label for="twp_f_btn_text_hover"><?php esc_html_e( 'Botón: Color Texto Hover', 'testimonios-wp' ); ?></label>
+					<input type="color" id="twp_f_btn_text_hover" name="twp_fcfg[btn_text_hover]" value="<?php echo esc_attr( (string) $cfg['btn_text_hover'] ); ?>" />
+				</div>
+
+				<div class="twp-field">
+					<label for="twp_f_btn_size"><?php esc_html_e( 'Botón: Tamaño de Texto (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_f_btn_size" min="11" max="28" name="twp_fcfg[btn_font_size]" value="<?php echo esc_attr( (string) $cfg['btn_font_size'] ); ?>" />
+				</div>
+
+				<div class="twp-field">
+					<label for="twp_f_btn_weight"><?php esc_html_e( 'Botón: Grosor de Texto', 'testimonios-wp' ); ?></label>
+					<select id="twp_f_btn_weight" name="twp_fcfg[btn_font_weight]">
+						<?php foreach ( array( '400' => 'Normal (400)', '500' => 'Medium (500)', '600' => 'SemiBold (600)', '700' => 'Bold (700)', '800' => 'ExtraBold (800)' ) as $w => $wl ) : ?>
+							<option value="<?php echo esc_attr( $w ); ?>" <?php selected( (string) $cfg['btn_font_weight'], $w ); ?>><?php echo esc_html( $wl ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+
+				<div class="twp-field">
+					<label for="twp_f_btn_radius"><?php esc_html_e( 'Botón: Radio de Borde (px)', 'testimonios-wp' ); ?></label>
+					<input type="number" id="twp_f_btn_radius" min="0" max="50" name="twp_fcfg[btn_radius]" value="<?php echo esc_attr( (string) $cfg['btn_radius'] ); ?>" />
 				</div>
 
 				<div class="twp-field twp-field--wide">
@@ -485,6 +529,13 @@ final class FormBuilder {
 			'default_rating'        => max( 1, min( 5, absint( $raw['default_rating'] ?? 5 ) ) ),
 			'assign_group_id'       => absint( $raw['assign_group_id'] ?? 0 ),
 			'primary_color'         => sanitize_hex_color( (string) ( $raw['primary_color'] ?? '' ) ) ?: '#2563eb',
+			'btn_bg'                => sanitize_hex_color( (string) ( $raw['btn_bg'] ?? '' ) ) ?: '#2563eb',
+			'btn_bg_hover'          => sanitize_hex_color( (string) ( $raw['btn_bg_hover'] ?? '' ) ) ?: '#1d4ed8',
+			'btn_text_color'        => sanitize_hex_color( (string) ( $raw['btn_text_color'] ?? '' ) ) ?: '#ffffff',
+			'btn_text_hover'        => sanitize_hex_color( (string) ( $raw['btn_text_hover'] ?? '' ) ) ?: '#ffffff',
+			'btn_font_size'         => max( 11, min( 28, absint( $raw['btn_font_size'] ?? 15 ) ) ),
+			'btn_font_weight'       => in_array( (string) ( $raw['btn_font_weight'] ?? '600' ), array( '400', '500', '600', '700', '800' ), true ) ? (string) $raw['btn_font_weight'] : '600',
+			'btn_radius'            => max( 0, min( 50, absint( $raw['btn_radius'] ?? 10 ) ) ),
 			'fields'                => $clean_fields,
 			'auto_publish_override' => $auto_pub,
 			'notify_admin'          => ! empty( $raw['notify_admin'] ),

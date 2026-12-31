@@ -116,7 +116,7 @@ final class Metaboxes {
 	public function add_meta_boxes(): void {
 		add_meta_box(
 			'twp_reviewer_details',
-			__( 'Información del Revisor y Valoración', 'testimonios-wp' ),
+			__( 'Información del Revisor', 'testimonios-wp' ),
 			array( $this, 'render_reviewer_metabox' ),
 			PostTypes::CPT_TESTIMONIAL,
 			'normal',
@@ -160,17 +160,12 @@ final class Metaboxes {
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_FIELD );
 
 		$author_name    = (string) get_post_meta( $post->ID, '_twp_author_name', true );
-		$author_email   = (string) get_post_meta( $post->ID, '_twp_author_email', true );
 		$author_role    = (string) get_post_meta( $post->ID, '_twp_author_role', true );
 		$author_company = (string) get_post_meta( $post->ID, '_twp_author_company', true );
 		$company_url    = (string) get_post_meta( $post->ID, '_twp_company_url', true );
-		$rating         = (string) get_post_meta( $post->ID, '_twp_rating', true );
-		$rating_val     = '' === $rating ? '5.0' : $rating;
 		$avatar_shape   = (string) get_post_meta( $post->ID, '_twp_avatar_shape', true );
 		$location       = (string) get_post_meta( $post->ID, '_twp_location', true );
 		$country_code   = (string) get_post_meta( $post->ID, '_twp_country_code', true );
-		$phone          = (string) get_post_meta( $post->ID, '_twp_phone', true );
-		$custom_date    = (string) get_post_meta( $post->ID, '_twp_testimonial_date', true );
 		$verified       = (bool) get_post_meta( $post->ID, '_twp_verified', true );
 
 		$countries = self::get_countries();
@@ -179,15 +174,6 @@ final class Metaboxes {
 			<div class="twp-field">
 				<label for="twp_author_name"><?php esc_html_e( 'Nombre completo *', 'testimonios-wp' ); ?></label>
 				<input type="text" id="twp_author_name" name="twp_author_name" value="<?php echo esc_attr( $author_name ); ?>" placeholder="Ej. María Fernanda López" />
-			</div>
-
-			<div class="twp-field">
-				<label for="twp_author_email">
-					<?php esc_html_e( 'Email del revisor', 'testimonios-wp' ); ?>
-					<span class="twp-private-badge"><?php esc_html_e( 'Privado', 'testimonios-wp' ); ?></span>
-				</label>
-				<input type="email" id="twp_author_email" name="twp_author_email" value="<?php echo esc_attr( $author_email ); ?>" placeholder="cliente@empresa.com" />
-				<p class="description"><?php esc_html_e( 'Solo para notificaciones y gestión interna. Nunca se expone en el frontend.', 'testimonios-wp' ); ?></p>
 			</div>
 
 			<div class="twp-field">
@@ -206,25 +192,6 @@ final class Metaboxes {
 			</div>
 
 			<div class="twp-field">
-				<label for="twp_rating"><?php esc_html_e( 'Valoración por estrellas (0.5 a 5.0)', 'testimonios-wp' ); ?></label>
-				<div class="twp-rating-picker">
-					<select id="twp_rating" name="twp_rating">
-						<?php
-						for ( $r = 5.0; $r >= 0.5; $r -= 0.5 ) {
-							$formatted = number_format( $r, 1, '.', '' );
-							printf(
-								'<option value="%1$s" %2$s>%1$s ★</option>',
-								esc_attr( $formatted ),
-								selected( $rating_val, $formatted, false )
-							);
-						}
-						?>
-					</select>
-					<span class="twp-rating-preview" data-twp-rating-preview></span>
-				</div>
-			</div>
-
-			<div class="twp-field">
 				<label for="twp_location"><?php esc_html_e( 'Ubicación / Ciudad', 'testimonios-wp' ); ?></label>
 				<input type="text" id="twp_location" name="twp_location" value="<?php echo esc_attr( $location ); ?>" placeholder="Ej. Lima" />
 			</div>
@@ -238,20 +205,6 @@ final class Metaboxes {
 						</option>
 					<?php endforeach; ?>
 				</select>
-			</div>
-
-			<div class="twp-field">
-				<label for="twp_phone">
-					<?php esc_html_e( 'Teléfono', 'testimonios-wp' ); ?>
-					<span class="twp-private-badge"><?php esc_html_e( 'Privado', 'testimonios-wp' ); ?></span>
-				</label>
-				<input type="tel" id="twp_phone" name="twp_phone" value="<?php echo esc_attr( $phone ); ?>" placeholder="+51 999 000 000" />
-			</div>
-
-			<div class="twp-field">
-				<label for="twp_testimonial_date"><?php esc_html_e( 'Fecha del testimonio', 'testimonios-wp' ); ?></label>
-				<input type="date" id="twp_testimonial_date" name="twp_testimonial_date" value="<?php echo esc_attr( $custom_date ); ?>" />
-				<p class="description"><?php esc_html_e( 'Opcional. Si se deja vacío se usa la fecha de publicación.', 'testimonios-wp' ); ?></p>
 			</div>
 
 			<div class="twp-field">

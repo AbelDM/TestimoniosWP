@@ -135,15 +135,13 @@ final class PostTypes {
 	 */
 	public function customize_columns( array $columns ): array {
 		return array(
-			'cb'             => $columns['cb'] ?? '<input type="checkbox" />',
-			'twp_drag'       => '<span class="screen-reader-text">' . esc_html__( 'Ordenar', 'testimonios-wp' ) . '</span>&#8597;',
-			'twp_avatar'     => esc_html__( 'Avatar', 'testimonios-wp' ),
-			'title'          => esc_html__( 'Título', 'testimonios-wp' ),
-			'twp_reviewer'   => esc_html__( 'Revisor / Empresa', 'testimonios-wp' ),
-			'twp_rating'     => esc_html__( 'Valoración', 'testimonios-wp' ),
-			'twp_groups'     => esc_html__( 'Grupos', 'testimonios-wp' ),
-			'twp_badges'     => esc_html__( 'Estado / Video', 'testimonios-wp' ),
-			'date'           => esc_html__( 'Fecha', 'testimonios-wp' ),
+			'cb'           => $columns['cb'] ?? '<input type="checkbox" />',
+			'twp_drag'     => '<span class="screen-reader-text">' . esc_html__( 'Ordenar', 'testimonios-wp' ) . '</span>&#8597;',
+			'twp_avatar'   => esc_html__( 'Avatar', 'testimonios-wp' ),
+			'title'        => esc_html__( 'Título', 'testimonios-wp' ),
+			'twp_reviewer' => esc_html__( 'Revisor / Empresa', 'testimonios-wp' ),
+			'twp_groups'   => esc_html__( 'Grupos', 'testimonios-wp' ),
+			'twp_badges'   => esc_html__( 'Estado / Video', 'testimonios-wp' ),
 		);
 	}
 

@@ -268,12 +268,12 @@ final class Menu {
 					<strong class="twp-stat-card__value"><?php echo esc_html( (string) $pending ); ?></strong>
 				</div>
 				<div class="twp-stat-card">
-					<span class="twp-stat-card__label"><?php esc_html_e( 'Valoración Promedio', 'testimonios-wp' ); ?></span>
-					<strong class="twp-stat-card__value"><?php echo $avg_rating > 0 ? esc_html( number_format( $avg_rating, 2 ) . ' ★' ) : '—'; ?></strong>
+					<span class="twp-stat-card__label"><?php esc_html_e( 'Borradores', 'testimonios-wp' ); ?></span>
+					<strong class="twp-stat-card__value"><?php echo esc_html( (string) $drafts ); ?></strong>
 				</div>
 				<div class="twp-stat-card">
-					<span class="twp-stat-card__label"><?php esc_html_e( 'Grupos / Borradores', 'testimonios-wp' ); ?></span>
-					<strong class="twp-stat-card__value"><?php echo esc_html( $groups . ' / ' . $drafts ); ?></strong>
+					<span class="twp-stat-card__label"><?php esc_html_e( 'Grupos', 'testimonios-wp' ); ?></span>
+					<strong class="twp-stat-card__value"><?php echo esc_html( (string) $groups ); ?></strong>
 				</div>
 			</div>
 

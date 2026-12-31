@@ -5,7 +5,7 @@
 - **Autor:** Abel Daza
 - **Soporte WhatsApp:** [+51 994447715](https://wa.me/51994447715)
 - **Requisitos:** WordPress 6.5+ / 7.x, PHP 8.1+, compatible con Multisite y editor iframed de Gutenberg (API v3).
-- **Versión actual:** `1.0.4`
+- **Versión actual:** `1.0.5`
 
 ---
 

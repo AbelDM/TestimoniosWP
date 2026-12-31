@@ -151,9 +151,40 @@ final class QueryBuilder {
 			);
 		}
 
-		// Búsqueda en vivo.
+		// Búsqueda en vivo: busca en título, contenido, nombre del revisor, cargo, organización y ubicación.
 		if ( '' !== $search ) {
-			$args['s'] = $search;
+			global $wpdb;
+			$like = '%' . $wpdb->esc_like( $search ) . '%';
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$matched_ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT DISTINCT p.ID
+					 FROM {$wpdb->posts} p
+					 LEFT JOIN {$wpdb->postmeta} pm
+					   ON p.ID = pm.post_id
+					   AND pm.meta_key IN ('_twp_author_name', '_twp_author_role', '_twp_author_company', '_twp_location')
+					 WHERE p.post_type = %s
+					   AND p.post_status = 'publish'
+					   AND (
+						   p.post_title LIKE %s
+						   OR p.post_content LIKE %s
+						   OR pm.meta_value LIKE %s
+					   )",
+					PostTypes::CPT_TESTIMONIAL,
+					$like,
+					$like,
+					$like
+				)
+			);
+
+			$matched_ids = array_values( array_filter( array_map( 'absint', is_array( $matched_ids ) ? $matched_ids : array() ) ) );
+
+			if ( ! empty( $args['post__in'] ) && is_array( $args['post__in'] ) ) {
+				$matched_ids = array_values( array_intersect( $args['post__in'], $matched_ids ) );
+			}
+
+			$args['post__in'] = ! empty( $matched_ids ) ? $matched_ids : array( 0 );
 		}
 
 		// Ordenamiento.

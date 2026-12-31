@@ -132,16 +132,18 @@ final class Renderer {
 					<?php endif; ?>
 
 					<?php if ( 'thumbnail_slider' === $layout ) : ?>
+						<?php $global_def_avatar = (string) ( Settings::get_all()['default_avatar_url'] ?? '' ); ?>
 						<div class="twp-thumbs" data-twp-thumbs role="tablist">
 							<?php foreach ( $posts as $idx => $t_post ) : ?>
 								<?php
 								$t_name  = (string) get_post_meta( $t_post->ID, '_twp_author_name', true );
 								$t_thumb = get_the_post_thumbnail_url( $t_post->ID, 'thumbnail' );
+								$t_img   = ( is_string( $t_thumb ) && '' !== $t_thumb ) ? $t_thumb : $global_def_avatar;
 								$t_init  = '' !== $t_name ? mb_strtoupper( mb_substr( $t_name, 0, 1 ) ) : 'T';
 								?>
 								<button type="button" class="twp-thumb<?php echo 0 === $idx ? ' is-active' : ''; ?>" data-twp-slide-to="<?php echo esc_attr( (string) $idx ); ?>" aria-label="<?php echo esc_attr( $t_name ); ?>">
-									<?php if ( is_string( $t_thumb ) && '' !== $t_thumb ) : ?>
-										<img src="<?php echo esc_url( $t_thumb ); ?>" alt="<?php echo esc_attr( $t_name ); ?>" loading="lazy" />
+									<?php if ( '' !== $t_img ) : ?>
+										<img src="<?php echo esc_url( $t_img ); ?>" alt="<?php echo esc_attr( $t_name ); ?>" loading="lazy" />
 									<?php else : ?>
 										<span><?php echo esc_html( $t_init ); ?></span>
 									<?php endif; ?>
@@ -310,7 +312,8 @@ final class Renderer {
 				<?php if ( ! empty( $config['show_avatar'] ) ) : ?>
 					<div class="twp-avatar twp-avatar--<?php echo esc_attr( $avatar_shape ); ?>">
 						<?php
-						$thumb_id = get_post_thumbnail_id( $post->ID );
+						$thumb_id       = get_post_thumbnail_id( $post->ID );
+						$default_avatar = (string) ( Settings::get_all()['default_avatar_url'] ?? '' );
 						if ( $thumb_id ) {
 							echo wp_get_attachment_image(
 								$thumb_id,
@@ -321,6 +324,12 @@ final class Renderer {
 									'decoding' => 'async',
 									'alt'      => esc_attr( $author_name ),
 								)
+							);
+						} elseif ( '' !== $default_avatar ) {
+							printf(
+								'<img src="%s" alt="%s" loading="lazy" decoding="async" />',
+								esc_url( $default_avatar ),
+								esc_attr( $author_name )
 							);
 						} else {
 							$initial = '' !== $author_name ? mb_strtoupper( mb_substr( $author_name, 0, 1 ) ) : '★';

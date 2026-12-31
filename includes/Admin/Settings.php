@@ -89,6 +89,7 @@ final class Settings {
 			$settings['auto_publish_min_rating'] = ( $auto_pub >= 0.0 && $auto_pub <= 5.0 ) ? round( $auto_pub * 2 ) / 2 : 0.0;
 
 			$settings['verified_label']           = isset( $_POST['verified_label'] ) ? sanitize_text_field( wp_unslash( $_POST['verified_label'] ) ) : 'Cliente Verificado';
+			$settings['default_avatar_url']       = isset( $_POST['default_avatar_url'] ) ? esc_url_raw( wp_unslash( $_POST['default_avatar_url'] ) ) : '';
 			$settings['max_image_size_mb']        = max( 1, min( 25, absint( $_POST['max_image_size_mb'] ?? 5 ) ) );
 			$settings['max_video_size_mb']        = max( 5, min( 200, absint( $_POST['max_video_size_mb'] ?? 30 ) ) );
 			$settings['max_video_duration_sec']   = max( 10, min( 300, absint( $_POST['max_video_duration_sec'] ?? 90 ) ) );
@@ -200,6 +201,21 @@ final class Settings {
 							<tr>
 								<th scope="row"><label for="verified_label"><?php esc_html_e( 'Texto de etiqueta verificado', 'testimonios-wp' ); ?></label></th>
 								<td><input type="text" class="regular-text" id="verified_label" name="verified_label" value="<?php echo esc_attr( (string) $settings['verified_label'] ); ?>" /></td>
+							</tr>
+							<tr>
+								<th scope="row"><label for="default_avatar_url"><?php esc_html_e( 'Foto por defecto (testimonios sin imagen)', 'testimonios-wp' ); ?></label></th>
+								<td>
+									<div class="twp-media-row" style="max-width:520px;">
+										<input type="url" class="regular-text" id="default_avatar_url" name="default_avatar_url" value="<?php echo esc_url( (string) ( $settings['default_avatar_url'] ?? '' ) ); ?>" placeholder="https://..." />
+										<button type="button" class="button button-secondary" data-twp-media-target="#default_avatar_url"><?php esc_html_e( 'Subir / Elegir foto', 'testimonios-wp' ); ?></button>
+									</div>
+									<?php if ( ! empty( $settings['default_avatar_url'] ) ) : ?>
+										<div style="margin-top:8px;">
+											<img src="<?php echo esc_url( (string) $settings['default_avatar_url'] ); ?>" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%;border:1px solid #cbd5e1;" />
+										</div>
+									<?php endif; ?>
+									<p class="description"><?php esc_html_e( 'Se mostrará automáticamente en las tarjetas de testimonios que no tengan foto propia.', 'testimonios-wp' ); ?></p>
+								</td>
 							</tr>
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Límites de archivos (Formularios)', 'testimonios-wp' ); ?></th>

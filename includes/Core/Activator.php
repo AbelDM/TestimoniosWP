@@ -73,6 +73,7 @@ final class Activator {
 			'default_submission_status' => 'pending',
 			'auto_publish_min_rating'   => 0.0, // 0 = desactivado; 4.0 o 5.0 para auto-publicar.
 			'verified_label'            => 'Cliente Verificado',
+			'default_avatar_url'        => '',
 			// Seguridad y Anti-Spam.
 			'enable_honeypot'           => true,
 			'rate_limit_max_requests'   => 5,

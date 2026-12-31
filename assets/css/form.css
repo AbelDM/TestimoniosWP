@@ -18,6 +18,24 @@
 	box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.14);
 	display: grid;
 	gap: 16px;
+	position: relative;
+}
+
+/* Neutralizar pseudo-elementos de checkboxes/labels inyectados por temas (ej. ThemeREX) */
+.twp-submit-form label::before,
+.twp-submit-form label::after,
+.twp-submit-form .twp-fcheck::before,
+.twp-submit-form .twp-fcheck::after,
+.twp-submit-form .twp-fcheck span::before,
+.twp-submit-form .twp-fcheck span::after,
+.twp-submit-form input[type="checkbox"]::before,
+.twp-submit-form input[type="checkbox"]::after,
+.twp-form-modal__topbar::before,
+.twp-form-modal__topbar::after,
+.twp-form-modal__dialog::before,
+.twp-form-modal__dialog::after {
+	content: none !important;
+	display: none !important;
 }
 
 .twp-hp,
@@ -82,6 +100,7 @@
 }
 
 .twp-fcheck {
+	position: relative !important;
 	display: inline-flex !important;
 	flex-direction: row !important;
 	align-items: flex-start !important;

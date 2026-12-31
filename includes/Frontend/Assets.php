@@ -37,17 +37,17 @@ final class Assets {
 	 */
 	public function register_assets(): void {
 		wp_register_style(
-			'twp-frontend',
-			TWP_PLUGIN_URL . 'assets/css/frontend.css',
+			'testwp-frontend',
+			TESTWP_PLUGIN_URL . 'assets/css/frontend.css',
 			array(),
-			TWP_VERSION
+			TESTWP_VERSION
 		);
 
 		wp_register_script(
-			'twp-frontend',
-			TWP_PLUGIN_URL . 'assets/js/frontend.js',
+			'testwp-frontend',
+			TESTWP_PLUGIN_URL . 'assets/js/frontend.js',
 			array(), // CERO jQuery.
-			TWP_VERSION,
+			TESTWP_VERSION,
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
@@ -55,7 +55,7 @@ final class Assets {
 		);
 
 		wp_localize_script(
-			'twp-frontend',
+			'testwp-frontend',
 			'twpFrontendData',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
@@ -79,8 +79,8 @@ final class Assets {
 	 * @param string $google_font Nombre de la Google Font o vacío.
 	 */
 	public static function enqueue( string $google_font = '' ): void {
-		wp_enqueue_style( 'twp-frontend' );
-		wp_enqueue_script( 'twp-frontend' );
+		wp_enqueue_style( 'testwp-frontend' );
+		wp_enqueue_script( 'testwp-frontend' );
 
 		$google_font = trim( $google_font );
 		if ( '' !== $google_font && ! isset( self::$enqueued_fonts[ $google_font ] ) ) {

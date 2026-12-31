@@ -26,7 +26,7 @@ final class ImportExport {
 	/**
 	 * Slug de la página.
 	 */
-	public const PAGE_SLUG = 'twp-import-export';
+	public const PAGE_SLUG = 'testwp-import-export';
 
 	/**
 	 * Registra los handlers admin-post.
@@ -165,7 +165,7 @@ final class ImportExport {
 
 		$payload = array(
 			'plugin'       => 'TestimoniosWP',
-			'version'      => TWP_VERSION,
+			'version'      => TESTWP_VERSION,
 			'exported_at'  => gmdate( 'c' ),
 			'testimonials' => $testimonials,
 		);

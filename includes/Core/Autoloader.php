@@ -54,7 +54,7 @@ final class Autoloader {
 
 		$relative_class = substr( $class, strlen( self::PREFIX ) );
 		$relative_path  = str_replace( '\\', DIRECTORY_SEPARATOR, $relative_class ) . '.php';
-		$file           = TWP_PLUGIN_DIR . 'includes' . DIRECTORY_SEPARATOR . $relative_path;
+		$file           = TESTWP_PLUGIN_DIR . 'includes' . DIRECTORY_SEPARATOR . $relative_path;
 
 		if ( is_readable( $file ) ) {
 			require_once $file;

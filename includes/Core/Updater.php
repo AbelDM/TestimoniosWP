@@ -25,7 +25,7 @@ final class Updater {
 	/**
 	 * Clave del transient para almacenar la respuesta de info.json.
 	 */
-	public const CACHE_KEY = 'twp_github_update_info';
+	public const CACHE_KEY = 'testwp_github_update_info';
 
 	/**
 	 * Duración de caché en segundos (12 horas).
@@ -44,7 +44,7 @@ final class Updater {
 		add_filter( 'pre_set_site_transient_update_plugins', array( $this, 'inject_update' ) );
 		add_filter( 'plugins_api', array( $this, 'plugin_info_modal' ), 20, 3 );
 		add_action( 'upgrader_process_complete', array( $this, 'purge_cache_after_upgrade' ), 10, 2 );
-		add_action( 'admin_post_twp_check_updates', array( $this, 'handle_manual_check' ) );
+		add_action( 'admin_post_testwp_check_updates', array( $this, 'handle_manual_check' ) );
 	}
 
 	/**
@@ -53,7 +53,7 @@ final class Updater {
 	 * @return string
 	 */
 	public function get_info_url(): string {
-		$settings = get_option( 'twp_settings', array() );
+		$settings = get_option( 'testwp_settings', array() );
 		$url      = is_array( $settings ) ? (string) ( $settings['github_info_url'] ?? '' ) : '';
 		$url      = trim( $url );
 
@@ -97,7 +97,7 @@ final class Updater {
 				'timeout' => 10,
 				'headers' => array(
 					'Accept'     => 'application/json',
-					'User-Agent' => 'TestimoniosWP/' . TWP_VERSION . '; ' . home_url( '/' ),
+					'User-Agent' => 'TestimoniosWP/' . TESTWP_VERSION . '; ' . home_url( '/' ),
 				),
 			)
 		);
@@ -123,7 +123,7 @@ final class Updater {
 			'slug'           => self::SLUG,
 			'version'        => sanitize_text_field( (string) $data['version'] ),
 			'author'         => sanitize_text_field( (string) ( $data['author'] ?? 'Abel Daza' ) ),
-			'author_profile' => esc_url_raw( (string) ( $data['author_profile'] ?? TWP_SUPPORT_WHATSAPP_URL ) ),
+			'author_profile' => esc_url_raw( (string) ( $data['author_profile'] ?? TESTESTWP_SUPPORT_WHATSAPP_URL ) ),
 			'homepage'       => esc_url_raw( (string) ( $data['homepage'] ?? 'https://github.com/AbelDM/TestimoniosWP' ) ),
 			'download_url'   => $download_url,
 			'requires'       => sanitize_text_field( (string) ( $data['requires'] ?? '6.5' ) ),
@@ -140,9 +140,9 @@ final class Updater {
 				'high' => esc_url_raw( (string) ( $data['banners']['high'] ?? '' ) ),
 			),
 			'icons'          => array(
-				'svg' => TWP_PLUGIN_URL . 'assets/images/icon-128x128.svg',
-				'1x'  => TWP_PLUGIN_URL . 'assets/images/icon-128x128.svg',
-				'2x'  => TWP_PLUGIN_URL . 'assets/images/icon-128x128.svg',
+				'svg' => TESTWP_PLUGIN_URL . 'assets/images/icon-128x128.svg',
+				'1x'  => TESTWP_PLUGIN_URL . 'assets/images/icon-128x128.svg',
+				'2x'  => TESTWP_PLUGIN_URL . 'assets/images/icon-128x128.svg',
 			),
 		);
 
@@ -170,10 +170,10 @@ final class Updater {
 		$meets_wp  = version_compare( get_bloginfo( 'version' ), (string) $remote['requires'], '>=' );
 		$meets_php = version_compare( PHP_VERSION, (string) $remote['requires_php'], '>=' );
 
-		if ( $meets_wp && $meets_php && version_compare( TWP_VERSION, (string) $remote['version'], '<' ) ) {
+		if ( $meets_wp && $meets_php && version_compare( TESTWP_VERSION, (string) $remote['version'], '<' ) ) {
 			$plugin_obj               = new \stdClass();
 			$plugin_obj->slug         = self::SLUG;
-			$plugin_obj->plugin       = TWP_PLUGIN_BASENAME;
+			$plugin_obj->plugin       = TESTWP_PLUGIN_BASENAME;
 			$plugin_obj->new_version  = (string) $remote['version'];
 			$plugin_obj->url          = (string) $remote['homepage'];
 			$plugin_obj->package      = (string) $remote['download_url'];
@@ -181,18 +181,18 @@ final class Updater {
 			$plugin_obj->requires_php = (string) $remote['requires_php'];
 			$plugin_obj->icons        = $remote['icons'];
 
-			$transient->response[ TWP_PLUGIN_BASENAME ] = $plugin_obj;
+			$transient->response[ TESTWP_PLUGIN_BASENAME ] = $plugin_obj;
 		} else {
 			$no_update               = new \stdClass();
 			$no_update->slug         = self::SLUG;
-			$no_update->plugin       = TWP_PLUGIN_BASENAME;
-			$no_update->new_version  = TWP_VERSION;
+			$no_update->plugin       = TESTWP_PLUGIN_BASENAME;
+			$no_update->new_version  = TESTWP_VERSION;
 			$no_update->url          = (string) $remote['homepage'];
 			$no_update->package      = '';
 			$no_update->tested       = (string) $remote['tested'];
 			$no_update->requires_php = (string) $remote['requires_php'];
 
-			$transient->no_update[ TWP_PLUGIN_BASENAME ] = $no_update;
+			$transient->no_update[ TESTWP_PLUGIN_BASENAME ] = $no_update;
 		}
 
 		return $transient;
@@ -254,18 +254,18 @@ final class Updater {
 	 * Maneja el botón manual "Buscar actualizaciones ahora" en la página de ajustes.
 	 */
 	public function handle_manual_check(): void {
-		Security::verify_admin_action( 'twp_check_updates_action', '_wpnonce', 'update_plugins' );
+		Security::verify_admin_action( 'testwp_check_updates_action', '_wpnonce', 'update_plugins' );
 
 		delete_transient( self::CACHE_KEY );
 		delete_site_transient( 'update_plugins' );
 
 		$remote = $this->fetch_remote_info( true );
 		$status = 'error';
-		$ver    = TWP_VERSION;
+		$ver    = TESTWP_VERSION;
 
 		if ( is_array( $remote ) ) {
 			$ver = (string) $remote['version'];
-			if ( version_compare( TWP_VERSION, $ver, '<' ) ) {
+			if ( version_compare( TESTWP_VERSION, $ver, '<' ) ) {
 				$status = 'available';
 			} else {
 				$status = 'up_to_date';
@@ -277,7 +277,7 @@ final class Updater {
 
 		$redirect_url = add_query_arg(
 			array(
-				'page'              => 'twp-settings',
+				'page'              => 'testwp-settings',
 				'tab'               => 'updates',
 				'twp_update_status' => $status,
 				'twp_remote_ver'    => rawurlencode( $ver ),

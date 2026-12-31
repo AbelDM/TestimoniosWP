@@ -3,7 +3,7 @@
  * Plugin Name:       TestimoniosWP
  * Plugin URI:        https://github.com/AbelDM/TestimoniosWP
  * Description:       Sistema profesional de testimonios, reseñas, video-testimonios WebRTC, layouts avanzados sin jQuery, Schema JSON-LD, formularios ilimitados con QR/Webhooks e Inteligencia Artificial.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Abel Daza
@@ -25,26 +25,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Constantes globales del plugin TestimoniosWP.
  */
-if ( ! defined( 'TWP_VERSION' ) ) {
-	define( 'TWP_VERSION', '1.0.1' );
+if ( ! defined( 'TESTWP_VERSION' ) ) {
+	define( 'TESTWP_VERSION', '1.0.2' );
 }
-if ( ! defined( 'TWP_PLUGIN_FILE' ) ) {
-	define( 'TWP_PLUGIN_FILE', __FILE__ );
+if ( ! defined( 'TESTWP_PLUGIN_FILE' ) ) {
+	define( 'TESTWP_PLUGIN_FILE', __FILE__ );
 }
-if ( ! defined( 'TWP_PLUGIN_BASENAME' ) ) {
-	define( 'TWP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+if ( ! defined( 'TESTWP_PLUGIN_BASENAME' ) ) {
+	define( 'TESTWP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 }
-if ( ! defined( 'TWP_PLUGIN_DIR' ) ) {
-	define( 'TWP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+if ( ! defined( 'TESTWP_PLUGIN_DIR' ) ) {
+	define( 'TESTWP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 }
-if ( ! defined( 'TWP_PLUGIN_URL' ) ) {
-	define( 'TWP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+if ( ! defined( 'TESTWP_PLUGIN_URL' ) ) {
+	define( 'TESTWP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
-if ( ! defined( 'TWP_SUPPORT_WHATSAPP' ) ) {
-	define( 'TWP_SUPPORT_WHATSAPP', '+51 994447715' );
+if ( ! defined( 'TESTWP_SUPPORT_WHATSAPP' ) ) {
+	define( 'TESTWP_SUPPORT_WHATSAPP', '+51 994447715' );
 }
-if ( ! defined( 'TWP_SUPPORT_WHATSAPP_URL' ) ) {
-	define( 'TWP_SUPPORT_WHATSAPP_URL', 'https://wa.me/51994447715' );
+if ( ! defined( 'TESTESTWP_SUPPORT_WHATSAPP_URL' ) ) {
+	define( 'TESTESTWP_SUPPORT_WHATSAPP_URL', 'https://wa.me/51994447715' );
 }
 
 /**
@@ -68,7 +68,7 @@ if ( version_compare( PHP_VERSION, '8.1.0', '<' ) ) {
 /**
  * Autoloader PSR-4 para el namespace TestimoniosWP\.
  */
-$twp_autoloader = TWP_PLUGIN_DIR . 'includes/Core/Autoloader.php';
+$twp_autoloader = TESTWP_PLUGIN_DIR . 'includes/Core/Autoloader.php';
 if ( ! is_readable( $twp_autoloader ) ) {
 	add_action(
 		'admin_notices',
@@ -96,8 +96,8 @@ register_deactivation_hook( __FILE__, array( \TestimoniosWP\Core\Deactivator::cl
  *
  * @return \TestimoniosWP\Core\Plugin
  */
-if ( ! function_exists( 'twp_plugin' ) ) {
-	function twp_plugin(): \TestimoniosWP\Core\Plugin {
+if ( ! function_exists( 'testimonioswp_plugin' ) ) {
+	function testimonioswp_plugin(): \TestimoniosWP\Core\Plugin {
 		return \TestimoniosWP\Core\Plugin::instance();
 	}
 }
@@ -108,7 +108,7 @@ if ( ! function_exists( 'twp_plugin' ) ) {
 add_action(
 	'plugins_loaded',
 	static function (): void {
-		twp_plugin()->boot();
+		testimonioswp_plugin()->boot();
 	},
 	10
 );

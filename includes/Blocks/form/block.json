@@ -17,7 +17,7 @@
       "default": 0
     }
   },
-  "editorScript": "twp-blocks-editor",
-  "style": "twp-form",
-  "editorStyle": "twp-form"
+  "editorScript": "testwp-blocks-editor",
+  "style": "testwp-form",
+  "editorStyle": "testwp-form"
 }

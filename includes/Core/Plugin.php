@@ -113,8 +113,8 @@ final class Plugin {
 	 * Refresca rewrite rules de forma diferida tras la activación.
 	 */
 	public function maybe_flush_rewrite_rules(): void {
-		if ( '1' === (string) get_option( 'twp_flush_rewrite_rules', '' ) ) {
-			delete_option( 'twp_flush_rewrite_rules' );
+		if ( '1' === (string) get_option( 'testwp_flush_rewrite_rules', '' ) ) {
+			delete_option( 'testwp_flush_rewrite_rules' );
 			flush_rewrite_rules();
 		}
 	}
@@ -123,9 +123,9 @@ final class Plugin {
 	 * Muestra cualquier error capturado durante la activación.
 	 */
 	public function maybe_show_activation_error(): void {
-		$err = get_transient( 'twp_activation_error' );
+		$err = get_transient( 'testwp_activation_error' );
 		if ( is_string( $err ) && '' !== $err ) {
-			delete_transient( 'twp_activation_error' );
+			delete_transient( 'testwp_activation_error' );
 			printf(
 				'<div class="notice notice-error"><p><strong>TestimoniosWP:</strong> %s</p></div>',
 				esc_html( $err )
@@ -145,7 +145,8 @@ final class Plugin {
 			return;
 		}
 
-		$is_twp_screen = str_contains( $hook_suffix, 'twp-' )
+		$is_twp_screen = str_contains( $hook_suffix, 'testwp-' )
+			|| str_contains( $hook_suffix, 'twp-' )
 			|| str_contains( $hook_suffix, 'testimonios-wp' )
 			|| in_array( $screen->post_type, array( 'twp_testimonial', 'twp_view', 'twp_form' ), true )
 			|| 'twp_group' === $screen->taxonomy;
@@ -157,22 +158,22 @@ final class Plugin {
 		wp_enqueue_media();
 
 		wp_enqueue_style(
-			'twp-admin',
-			TWP_PLUGIN_URL . 'assets/css/admin.css',
+			'testwp-admin',
+			TESTWP_PLUGIN_URL . 'assets/css/admin.css',
 			array(),
-			TWP_VERSION
+			TESTWP_VERSION
 		);
 
 		wp_enqueue_script(
-			'twp-admin',
-			TWP_PLUGIN_URL . 'assets/js/admin.js',
+			'testwp-admin',
+			TESTWP_PLUGIN_URL . 'assets/js/admin.js',
 			array(),
-			TWP_VERSION,
+			TESTWP_VERSION,
 			true
 		);
 
 		wp_localize_script(
-			'twp-admin',
+			'testwp-admin',
 			'twpAdminData',
 			array(
 				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),

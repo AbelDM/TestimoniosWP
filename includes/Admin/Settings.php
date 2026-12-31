@@ -27,21 +27,21 @@ final class Settings {
 	/**
 	 * Slug de la página de ajustes.
 	 */
-	public const PAGE_SLUG = 'twp-settings';
+	public const PAGE_SLUG = 'testwp-settings';
 
 	/**
 	 * Registra hooks de guardado seguro de ajustes.
 	 */
 	public function register(): void {
-		add_action( 'admin_post_twp_save_settings', array( $this, 'handle_save_settings' ) );
-		add_action( 'admin_post_twp_flush_cache', array( $this, 'handle_flush_cache' ) );
+		add_action( 'admin_post_testwp_save_settings', array( $this, 'handle_save_settings' ) );
+		add_action( 'admin_post_testwp_flush_cache', array( $this, 'handle_flush_cache' ) );
 	}
 
 	/**
 	 * Vacía manualmente la caché de consultas del plugin.
 	 */
 	public function handle_flush_cache(): void {
-		Security::verify_admin_action( 'twp_flush_cache_action', '_wpnonce', 'manage_options' );
+		Security::verify_admin_action( 'testwp_flush_cache_action', '_wpnonce', 'manage_options' );
 
 		QueryBuilder::flush_cache();
 
@@ -64,7 +64,7 @@ final class Settings {
 	 * @return array<string, mixed>
 	 */
 	public static function get_all(): array {
-		$saved = get_option( 'twp_settings', array() );
+		$saved = get_option( 'testwp_settings', array() );
 		if ( ! is_array( $saved ) ) {
 			$saved = array();
 		}
@@ -76,7 +76,7 @@ final class Settings {
 	 * Procesa y guarda los ajustes validando nonce y capacidad manage_options.
 	 */
 	public function handle_save_settings(): void {
-		Security::verify_admin_action( 'twp_save_settings_action', '_wpnonce', 'manage_options' );
+		Security::verify_admin_action( 'testwp_save_settings_action', '_wpnonce', 'manage_options' );
 
 		$tab      = isset( $_POST['twp_tab'] ) ? sanitize_key( wp_unslash( $_POST['twp_tab'] ) ) : 'general';
 		$settings = self::get_all();
@@ -123,7 +123,7 @@ final class Settings {
 			}
 		}
 
-		update_option( 'twp_settings', $settings );
+		update_option( 'testwp_settings', $settings );
 
 		wp_safe_redirect(
 			add_query_arg(
@@ -169,9 +169,9 @@ final class Settings {
 
 			<div class="twp-card">
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-					<input type="hidden" name="action" value="twp_save_settings" />
+					<input type="hidden" name="action" value="testwp_save_settings" />
 					<input type="hidden" name="twp_tab" value="<?php echo esc_attr( $tab ); ?>" />
-					<?php wp_nonce_field( 'twp_save_settings_action' ); ?>
+					<?php wp_nonce_field( 'testwp_save_settings_action' ); ?>
 
 					<?php if ( 'general' === $tab ) : ?>
 						<table class="form-table" role="presentation">
@@ -278,7 +278,7 @@ final class Settings {
 						<table class="form-table" role="presentation">
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Versión instalada', 'testimonios-wp' ); ?></th>
-								<td><strong>v<?php echo esc_html( TWP_VERSION ); ?></strong></td>
+								<td><strong>v<?php echo esc_html( TESTWP_VERSION ); ?></strong></td>
 							</tr>
 							<tr>
 								<th scope="row"><label for="github_info_url"><?php esc_html_e( 'URL de info.json (GitHub Releases)', 'testimonios-wp' ); ?></label></th>
@@ -298,8 +298,8 @@ final class Settings {
 					<h3><?php esc_html_e( 'Caché de Consultas', 'testimonios-wp' ); ?></h3>
 					<p><?php esc_html_e( 'Vacía los transients de consultas y estadísticas si necesitas regenerar los conteos inmediatamente.', 'testimonios-wp' ); ?></p>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-						<input type="hidden" name="action" value="twp_flush_cache" />
-						<?php wp_nonce_field( 'twp_flush_cache_action' ); ?>
+						<input type="hidden" name="action" value="testwp_flush_cache" />
+						<?php wp_nonce_field( 'testwp_flush_cache_action' ); ?>
 						<button type="submit" class="button button-secondary">
 							<?php esc_html_e( 'Vaciar caché', 'testimonios-wp' ); ?>
 						</button>
@@ -309,8 +309,8 @@ final class Settings {
 					<h3><?php esc_html_e( 'Comprobación manual de actualizaciones', 'testimonios-wp' ); ?></h3>
 					<p><?php esc_html_e( 'Limpia la caché de actualizaciones y consulta inmediatamente el manifiesto info.json en GitHub.', 'testimonios-wp' ); ?></p>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-						<input type="hidden" name="action" value="twp_check_updates" />
-						<?php wp_nonce_field( 'twp_check_updates_action' ); ?>
+						<input type="hidden" name="action" value="testwp_check_updates" />
+						<?php wp_nonce_field( 'testwp_check_updates_action' ); ?>
 						<button type="submit" class="button button-secondary">
 							<?php esc_html_e( 'Buscar actualizaciones ahora', 'testimonios-wp' ); ?>
 						</button>
@@ -320,12 +320,12 @@ final class Settings {
 
 			<div class="twp-footer-support">
 				<span><?php esc_html_e( 'Desarrollado por Abel Daza.', 'testimonios-wp' ); ?></span>
-				<a href="<?php echo esc_url( TWP_SUPPORT_WHATSAPP_URL ); ?>" target="_blank" rel="noopener noreferrer">
+				<a href="<?php echo esc_url( TESTESTWP_SUPPORT_WHATSAPP_URL ); ?>" target="_blank" rel="noopener noreferrer">
 					<?php
 					printf(
 						/* translators: %s: Support WhatsApp number. */
 						esc_html__( 'Soporte técnico por WhatsApp: %s', 'testimonios-wp' ),
-						esc_html( TWP_SUPPORT_WHATSAPP )
+						esc_html( TESTWP_SUPPORT_WHATSAPP )
 					);
 					?>
 				</a>

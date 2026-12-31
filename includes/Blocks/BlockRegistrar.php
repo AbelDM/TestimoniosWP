@@ -62,10 +62,10 @@ final class BlockRegistrar {
 	 */
 	public function register_blocks(): void {
 		wp_register_script(
-			'twp-blocks-editor',
-			TWP_PLUGIN_URL . 'assets/js/blocks.js',
+			'testwp-blocks-editor',
+			TESTWP_PLUGIN_URL . 'assets/js/blocks.js',
 			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render' ),
-			TWP_VERSION,
+			TESTWP_VERSION,
 			true
 		);
 
@@ -111,7 +111,7 @@ final class BlockRegistrar {
 			}
 
 			wp_localize_script(
-				'twp-blocks-editor',
+				'testwp-blocks-editor',
 				'twpBlocksData',
 				array(
 					'views'   => $view_opts,
@@ -123,21 +123,21 @@ final class BlockRegistrar {
 		}
 
 		register_block_type(
-			TWP_PLUGIN_DIR . 'includes/Blocks/view',
+			TESTWP_PLUGIN_DIR . 'includes/Blocks/view',
 			array(
 				'render_callback' => array( $this, 'render_view_block' ),
 			)
 		);
 
 		register_block_type(
-			TWP_PLUGIN_DIR . 'includes/Blocks/form',
+			TESTWP_PLUGIN_DIR . 'includes/Blocks/form',
 			array(
 				'render_callback' => array( $this, 'render_form_block' ),
 			)
 		);
 
 		register_block_type(
-			TWP_PLUGIN_DIR . 'includes/Blocks/badge',
+			TESTWP_PLUGIN_DIR . 'includes/Blocks/badge',
 			array(
 				'render_callback' => array( $this, 'render_badge_block' ),
 			)

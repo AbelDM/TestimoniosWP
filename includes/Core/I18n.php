@@ -32,7 +32,7 @@ final class I18n {
 		load_plugin_textdomain(
 			'testimonios-wp',
 			false,
-			dirname( TWP_PLUGIN_BASENAME ) . '/languages'
+			dirname( TESTWP_PLUGIN_BASENAME ) . '/languages'
 		);
 	}
 }

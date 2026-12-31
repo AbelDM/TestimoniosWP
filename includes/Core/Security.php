@@ -266,7 +266,7 @@ final class Security {
 	 * @return bool|WP_Error True si la verificación pasa; WP_Error si falla.
 	 */
 	public static function verify_captcha( string $token ): bool|WP_Error {
-		$settings = get_option( 'twp_settings', array() );
+		$settings = get_option( 'testwp_settings', array() );
 		$provider = is_array( $settings ) ? (string) ( $settings['captcha_provider'] ?? 'none' ) : 'none';
 
 		if ( 'none' === $provider ) {

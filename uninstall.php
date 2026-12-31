@@ -17,8 +17,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 /**
  * Ejecuta la limpieza para el sitio actual.
  */
-function twp_uninstall_site_data(): void {
-	$settings = get_option( 'twp_settings', array() );
+function testimonioswp_uninstall_site_data(): void {
+	$settings = get_option( 'testwp_settings', array() );
 
 	if ( ! is_array( $settings ) || empty( $settings['delete_data_on_uninstall'] ) ) {
 		return;
@@ -59,10 +59,10 @@ function twp_uninstall_site_data(): void {
 	}
 
 	$options = array(
-		'twp_settings',
-		'twp_version',
-		'twp_db_version',
-		'twp_ai_settings',
+		'testwp_settings',
+		'testwp_version',
+		'testwp_db_version',
+		'testwp_ai_settings',
 	);
 
 	foreach ( $options as $option ) {
@@ -70,8 +70,8 @@ function twp_uninstall_site_data(): void {
 	}
 
 	// Eliminar transients propios con consulta preparada.
-	$like_transient = $wpdb->esc_like( '_transient_twp_' ) . '%';
-	$like_timeout   = $wpdb->esc_like( '_transient_timeout_twp_' ) . '%';
+	$like_transient = $wpdb->esc_like( '_transient_testwp_' ) . '%';
+	$like_timeout   = $wpdb->esc_like( '_transient_timeout_testwp_' ) . '%';
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	$wpdb->query(
@@ -87,9 +87,9 @@ if ( is_multisite() ) {
 	$site_ids = get_sites( array( 'fields' => 'ids' ) );
 	foreach ( $site_ids as $site_id ) {
 		switch_to_blog( (int) $site_id );
-		twp_uninstall_site_data();
+		testimonioswp_uninstall_site_data();
 		restore_current_blog();
 	}
 } else {
-	twp_uninstall_site_data();
+	testimonioswp_uninstall_site_data();
 }

@@ -44,17 +44,17 @@ final class FormRenderer {
 	 */
 	public function register_assets(): void {
 		wp_register_style(
-			'twp-form',
-			TWP_PLUGIN_URL . 'assets/css/form.css',
+			'testwp-form',
+			TESTWP_PLUGIN_URL . 'assets/css/form.css',
 			array(),
-			TWP_VERSION
+			TESTWP_VERSION
 		);
 
 		wp_register_script(
-			'twp-form',
-			TWP_PLUGIN_URL . 'assets/js/form.js',
+			'testwp-form',
+			TESTWP_PLUGIN_URL . 'assets/js/form.js',
 			array(), // CERO jQuery.
-			TWP_VERSION,
+			TESTWP_VERSION,
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
@@ -68,11 +68,11 @@ final class FormRenderer {
 	private static function enqueue_assets(): void {
 		$settings = Settings::get_all();
 
-		wp_enqueue_style( 'twp-form' );
-		wp_enqueue_script( 'twp-form' );
+		wp_enqueue_style( 'testwp-form' );
+		wp_enqueue_script( 'testwp-form' );
 
 		wp_localize_script(
-			'twp-form',
+			'testwp-form',
 			'twpFormData',
 			array(
 				'ajaxUrl'             => admin_url( 'admin-ajax.php' ),

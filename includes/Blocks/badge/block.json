@@ -29,7 +29,7 @@
       "default": ""
     }
   },
-  "editorScript": "twp-blocks-editor",
-  "style": "twp-frontend",
-  "editorStyle": "twp-frontend"
+  "editorScript": "testwp-blocks-editor",
+  "style": "testwp-frontend",
+  "editorStyle": "testwp-frontend"
 }

@@ -42,7 +42,7 @@ final class Activator {
 
 			self::activate_single_site();
 		} catch ( \Throwable $e ) {
-			set_transient( 'twp_activation_error', $e->getMessage() . ' in ' . basename( $e->getFile() ) . ':' . $e->getLine(), 300 );
+			set_transient( 'testwp_activation_error', $e->getMessage() . ' in ' . basename( $e->getFile() ) . ':' . $e->getLine(), 300 );
 		}
 	}
 
@@ -51,15 +51,15 @@ final class Activator {
 	 */
 	private static function activate_single_site(): void {
 		$defaults = self::get_default_settings();
-		$current  = get_option( 'twp_settings', array() );
+		$current  = get_option( 'testwp_settings', array() );
 
 		if ( ! is_array( $current ) ) {
 			$current = array();
 		}
 
-		update_option( 'twp_settings', array_merge( $defaults, $current ) );
-		update_option( 'twp_version', TWP_VERSION );
-		update_option( 'twp_flush_rewrite_rules', '1' );
+		update_option( 'testwp_settings', array_merge( $defaults, $current ) );
+		update_option( 'testwp_version', TESTWP_VERSION );
+		update_option( 'testwp_flush_rewrite_rules', '1' );
 	}
 
 	/**

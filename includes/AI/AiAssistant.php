@@ -29,12 +29,12 @@ final class AiAssistant {
 	/**
 	 * Slug de la página de IA.
 	 */
-	public const PAGE_SLUG = 'twp-ai';
+	public const PAGE_SLUG = 'testwp-ai';
 
 	/**
 	 * Opción donde se guarda el último resumen generado.
 	 */
-	private const SUMMARY_OPTION = 'twp_ai_last_summary';
+	private const SUMMARY_OPTION = 'testwp_ai_last_summary';
 
 	/**
 	 * Registra acciones admin y shortcode de resumen IA.
@@ -69,7 +69,7 @@ final class AiAssistant {
 		}
 
 		update_option(
-			'twp_ai_settings',
+			'testwp_ai_settings',
 			array(
 				'provider'    => $provider,
 				'model'       => $model,
@@ -217,7 +217,7 @@ final class AiAssistant {
 
 		ob_start();
 		?>
-		<aside class="twp-ai-summary-box" style="padding:20px 24px;border-radius:14px;border:1px solid rgba(37,99,235,0.2);background:#f8fafc;">
+		<aside class="testwp-ai-summary-box" style="padding:20px 24px;border-radius:14px;border:1px solid rgba(37,99,235,0.2);background:#f8fafc;">
 			<h3 style="margin-top:0;font-size:1.05rem;"><?php esc_html_e( 'Resumen Inteligente de Reseñas', 'testimonios-wp' ); ?></h3>
 			<div><?php echo wp_kses_post( (string) $summary['text'] ); ?></div>
 		</aside>

@@ -24,7 +24,7 @@ final class Menu {
 	/**
 	 * Slug del menú principal.
 	 */
-	public const MENU_SLUG = 'twp-dashboard';
+	public const MENU_SLUG = 'testwp-dashboard';
 
 	/**
 	 * Registra los hooks del menú.
@@ -41,7 +41,7 @@ final class Menu {
 	 * @return string
 	 */
 	public static function get_menu_icon_data_uri(): string {
-		$icon_file = TWP_PLUGIN_DIR . 'assets/images/icon.svg';
+		$icon_file = TESTWP_PLUGIN_DIR . 'assets/images/icon.svg';
 		if ( is_readable( $icon_file ) ) {
 			$svg = (string) file_get_contents( $icon_file );
 			if ( '' !== $svg ) {
@@ -236,9 +236,9 @@ final class Menu {
 		<div class="wrap twp-wrap">
 			<div class="twp-header">
 				<div class="twp-header__brand">
-					<img src="<?php echo esc_url( TWP_PLUGIN_URL . 'assets/images/icon-128x128.svg' ); ?>" alt="TestimoniosWP" class="twp-header__logo" width="44" height="44" />
+					<img src="<?php echo esc_url( TESTWP_PLUGIN_URL . 'assets/images/icon-128x128.svg' ); ?>" alt="TestimoniosWP" class="twp-header__logo" width="44" height="44" />
 					<div>
-						<h1><?php esc_html_e( 'TestimoniosWP', 'testimonios-wp' ); ?> <span class="twp-version-badge">v<?php echo esc_html( TWP_VERSION ); ?></span></h1>
+						<h1><?php esc_html_e( 'TestimoniosWP', 'testimonios-wp' ); ?> <span class="twp-version-badge">v<?php echo esc_html( TESTWP_VERSION ); ?></span></h1>
 						<p class="twp-muted"><?php esc_html_e( 'Gestión profesional de reseñas, video-testimonios y prueba social para WordPress.', 'testimonios-wp' ); ?></p>
 					</div>
 				</div>
@@ -246,12 +246,12 @@ final class Menu {
 					<a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . PostTypes::CPT_TESTIMONIAL ) ); ?>" class="button button-primary">
 						<?php esc_html_e( '+ Añadir Testimonio', 'testimonios-wp' ); ?>
 					</a>
-					<a href="<?php echo esc_url( TWP_SUPPORT_WHATSAPP_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button twp-btn-whatsapp">
+					<a href="<?php echo esc_url( TESTESTWP_SUPPORT_WHATSAPP_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button twp-btn-whatsapp">
 						<?php
 						printf(
 							/* translators: %s: WhatsApp support phone number. */
 							esc_html__( 'Soporte WhatsApp (%s)', 'testimonios-wp' ),
-							esc_html( TWP_SUPPORT_WHATSAPP )
+							esc_html( TESTWP_SUPPORT_WHATSAPP )
 						);
 						?>
 					</a>

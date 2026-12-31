@@ -30,7 +30,7 @@ final class AiClient {
 	 * @return array<string, string>
 	 */
 	public static function get_settings(): array {
-		$saved = get_option( 'twp_ai_settings', array() );
+		$saved = get_option( 'testwp_ai_settings', array() );
 		if ( ! is_array( $saved ) ) {
 			$saved = array();
 		}
